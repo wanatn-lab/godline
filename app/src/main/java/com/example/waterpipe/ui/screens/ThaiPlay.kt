@@ -77,6 +77,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
     var index by remember { mutableIntStateOf(prefs.getInt("index", 0).coerceIn(0, letters.size - 1)) }
     var roundDone by remember { mutableStateOf(false) }
     val plant = ImageBitmap.imageResource(R.drawable.thai_plant)
+    val plantShoot = ImageBitmap.imageResource(R.drawable.thai_plant_shoot)
     val zombie = ImageBitmap.imageResource(R.drawable.thai_zombie)
 
     if (roundDone) {
@@ -93,7 +94,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
         }
     } else {
         key(index) {
-            ThaiTrace(letters[index], index + 1, letters.size, plant, zombie, speak) {
+            ThaiTrace(letters[index], index + 1, letters.size, plant, plantShoot, zombie, speak) {
                 val next = index + 1
                 if (next >= letters.size) {
                     prefs.edit().putInt("index", 0).apply()
@@ -109,7 +110,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
 
 @Composable
 private fun ThaiTrace(
-    letter: Letter, number: Int, total: Int, plant: ImageBitmap, zombie: ImageBitmap,
+    letter: Letter, number: Int, total: Int, plant: ImageBitmap, plantShoot: ImageBitmap, zombie: ImageBitmap,
     speak: (String) -> Unit, onDone: () -> Unit,
 ) {
     var st by remember { mutableStateOf(LetterState.start(letter, TraceDifficulty.Easy)) }
@@ -168,7 +169,7 @@ private fun ThaiTrace(
         ) {
             scale(density, Offset.Zero) {
                 frame // read so the canvas redraws every frame
-                drawThaiScene(st, phase, attack.value, clock, plant, zombie)
+                drawThaiScene(st, phase, attack.value, clock, plant, plantShoot, zombie)
             }
         }
 
@@ -183,17 +184,17 @@ private fun ThaiTrace(
     }
 }
 
-private fun DrawScope.blit(img: ImageBitmap, centerX: Float, bottomY: Float, h: Float, alpha: Float = 1f) {
+private fun DrawScope.blit(img: ImageBitmap, centerX: Float, bottomY: Float, h: Float, alpha: Float = 1f, anchor: Float = 0.5f) {
     val w = img.width * h / img.height
     drawImage(
         img,
         srcOffset = IntOffset.Zero, srcSize = IntSize(img.width, img.height),
-        dstOffset = IntOffset((centerX - w / 2f).toInt(), (bottomY - h).toInt()), dstSize = IntSize(w.toInt(), h.toInt()),
+        dstOffset = IntOffset((centerX - w * anchor).toInt(), (bottomY - h).toInt()), dstSize = IntSize(w.toInt(), h.toInt()),
         alpha = alpha, filterQuality = FilterQuality.Medium,
     )
 }
 
-private fun DrawScope.drawThaiScene(st: LetterState, phase: Int, a: Float, clock: Float, plant: ImageBitmap, zombie: ImageBitmap) {
+private fun DrawScope.drawThaiScene(st: LetterState, phase: Int, a: Float, clock: Float, plant: ImageBitmap, plantShoot: ImageBitmap, zombie: ImageBitmap) {
     val letter = st.letter
     // ground
     drawRect(Color(0x33000000), Offset(0f, GROUND_Y), Size(1280f, 6f))
@@ -257,13 +258,15 @@ private fun DrawScope.drawThaiScene(st: LetterState, phase: Int, a: Float, clock
         else -> 0f
     }
     val lunge = if (phase == 2) 24f * sin(seg(a, 0.04f, 0.16f) * Math.PI.toFloat()) else 0f
-    val plantX = 185f + lunge
-    blit(plant, plantX, GROUND_Y - bob, 470f)
+    val plantX = 170f + lunge
+    // both poses share one canvas, so the feet stay in place when the pose changes; anchor 0.34 = the stem
+    val shooting = phase == 2 && a >= 0.03f && a <= 0.42f
+    blit(if (shooting) plantShoot else plant, plantX, GROUND_Y - bob, 450f, anchor = 0.34f)
 
     // zombie (right): walks closer while the child writes, but never reaches the plant
     val zx = if (phase == 0) 1070f - 60f * st.fraction else 1010f
-    val sway = if (phase == 2 && a > 0.3f) 0f else 6f * sin(clock * 3f)
-    val hit = seg(a, 0.34f, 0.9f)
+    val sway = if (phase == 2 && a > 0.36f) 0f else 6f * sin(clock * 3f)
+    val hit = seg(a, 0.36f, 0.9f)
     val zAlpha = if (phase == 2) 1f - seg(a, 0.6f, 0.95f) else 1f
     val zAngle = if (phase == 2) 80f * hit else sway
     val zHop = if (phase == 0) 5f * abs(sin(clock * 4f)) else 0f
@@ -271,16 +274,20 @@ private fun DrawScope.drawThaiScene(st: LetterState, phase: Int, a: Float, clock
         blit(zombie, zx + 80f * hit, GROUND_Y - zHop, 500f, zAlpha.coerceIn(0f, 1f))
     }
 
-    // the seed flies from the plant to the zombie, then a flash
+    // a fireball flies from the plant's mouth to the zombie, then a flash
     if (phase == 2) {
-        val f = seg(a, 0.08f, 0.34f)
-        if (a in 0.08f..0.34f) {
-            val sx = plantX + 150f + (zx - 100f - (plantX + 150f)) * f
-            val sy = GROUND_Y - 300f - 70f * sin(f * Math.PI.toFloat())
-            drawCircle(Color(0xFF2E7D32), 20f, Offset(sx, sy))
-            drawCircle(Color(0xFFB7F08A), 9f, Offset(sx - 5f, sy - 5f))
+        if (a >= 0.12f && a <= 0.36f) {
+            val f = seg(a, 0.12f, 0.36f)
+            val x0 = plantX + 250f
+            val sx = x0 + (zx - 90f - x0) * f
+            val sy = GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat())
+            for (k in 3 downTo 1) {
+                drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), 24f - k * 4f, Offset(sx - k * 28f, sy + k * 3f))
+            }
+            drawCircle(Color(0xFFFF6D00), 30f, Offset(sx, sy))
+            drawCircle(Color(0xFFFFEB3B), 17f, Offset(sx, sy))
         }
-        val flash = seg(a, 0.34f, 0.5f)
+        val flash = seg(a, 0.36f, 0.52f)
         if (flash > 0f && flash < 1f) {
             drawCircle(Color(0xFFFFEB3B).copy(alpha = 0.75f * (1f - flash)), 40f + 110f * flash, Offset(zx - 60f, GROUND_Y - 280f))
         }
