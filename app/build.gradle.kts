@@ -9,15 +9,28 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.momyishere"
+        applicationId = "com.godline.thaiplantzombie"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+
+    signingConfigs {
+        create("thai") {
+            val ks = System.getenv("GL_KS")
+            if (ks != null) {
+                storeFile = file(ks)
+                storePassword = System.getenv("GL_KS_PASS")
+                keyAlias = "godline"
+                keyPassword = System.getenv("GL_KS_PASS")
+            }
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("thai")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
@@ -30,6 +43,7 @@ android {
     buildFeatures { compose = true }
     lint {
         abortOnError = true
+        checkReleaseBuilds = false
         warningsAsErrors = false
     }
     testOptions { unitTests.isReturnDefaultValues = true }

@@ -47,7 +47,12 @@ fun AppNav(vm: AppViewModel) {
     val progress by vm.progress.collectAsState()
     val tracing by vm.tracing.collectAsState()
     val words by vm.words.collectAsState()
-    NavHost(navController = nav, startDestination = "home") {
+    NavHost(navController = nav, startDestination = "thai") {
+        composable("thai") {
+            // Thai edition: no game music/effects (the voice reads the letter name), voice on.
+            androidx.compose.runtime.LaunchedEffect(Unit) { vm.setMusic(false); vm.setSfx(false); vm.setVoice(true) }
+            com.example.waterpipe.ui.screens.ThaiGameScreen(speak = { vm.voice.speak(it) })
+        }
         composable("home") {
             DesignBox {
                 Text(stringResource(R.string.app_name), color = C.TextBrown, fontSize = 70.sp,
