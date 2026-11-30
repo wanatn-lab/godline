@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">God line</string>
+    <string name="title">น้องหยด ต่อท่อ</string>
+    <string name="subtitle">ช่วยดอกไม้ให้ได้ดื่มน้ำ</string>
+
+    <string name="play">เล่น</string>
+    <string name="continue_level">เล่นต่อ · ด่าน %1$d</string>
+    <string name="settings">ตั้งค่า</string>
+    <string name="back">กลับ</string>
+    <string name="home">กลับไปเลือกด่าน</string>
+
+    <string name="select_level">เลือกด่าน</string>
+    <string name="level_locked">ด่านนี้ยังล็อกอยู่</string>
+    <string name="level_done">ด่าน %1$d ผ่านแล้ว</string>
+    <string name="level_open">ด่าน %1$d เล่นได้</string>
+    <string name="zone_a">ลากท่อ</string>
+    <string name="zone_b">แตะหมุน</string>
+    <string name="zone_c">เลือกท่อ</string>
+    <string name="zone_d">หลบหิน</string>
+    <string name="zone_e">สวนใหญ่</string>
+    <string name="zone_f">สวนใหม่</string>
+    <string name="zone_g">ทางน้ำ</string>
+    <string name="zone_h">สวนมหัศจรรย์</string>
+    <string name="stars_total">%1$d / 30</string>
+    <string name="stars_total_desc">ดาวทั้งหมด %1$d จาก 30 ดวง</string>
+
+    <string name="how_to_play">วิธีเล่น</string>
+    <string name="how_1">ลากท่อไปวางในช่องว่าง</string>
+    <string name="how_2">แตะท่อเพื่อหมุน</string>
+    <string name="how_3">ต่อก๊อกน้ำให้ถึงต้นไม้</string>
+    <string name="understood">เข้าใจแล้ว</string>
+    <string name="speak">ฟังคำอธิบาย</string>
+
+    <string name="level_n">ด่าน %1$d</string>
+    <string name="hint">ใบ้</string>
+    <string name="hint_desc">ขอคำใบ้</string>
+    <string name="sound_toggle">เปิดปิดเสียง</string>
+    <string name="reset">เริ่มใหม่</string>
+    <string name="reset_desc">เริ่มด่านใหม่</string>
+
+    <string name="well_done">เก่งมากเลย!</string>
+    <string name="flower_drank">ดอกไม้ได้ดื่มน้ำแล้ว</string>
+    <string name="play_again">เล่นอีกครั้ง</string>
+    <string name="next_level">ด่านต่อไป</string>
+    <string name="go_all_complete">ไปหน้าครบทุกด่าน</string>
+
+    <string name="garden_full">สวนบานเต็มแล้ว!</string>
+
+    <string name="music">ดนตรี</string>
+    <string name="sfx">เสียงเอฟเฟกต์</string>
+    <string name="voice">เสียงพูดแนะนำ</string>
+    <string name="on">เปิด</string>
+    <string name="off">ปิด</string>
+    <string name="replay_tutorial">ดูวิธีเล่นอีกครั้ง</string>
+    <string name="for_adults">สำหรับผู้ใหญ่</string>
+    <string name="reset_progress">ล้างความคืบหน้า</string>
+
+    <string name="adult_only">สำหรับผู้ใหญ่เท่านั้น</string>
+    <string name="adult_question">ตอบข้อนี้เพื่อล้างความคืบหน้า</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="clear_all_title">ล้างความคืบหน้าทั้งหมด?</string>
+    <string name="confirm">ยืนยัน</string>
+    <string name="adult_equation">%1$d + %2$d = ?</string>
+    <string name="level_complete_desc">ด่าน %1$d สำเร็จ</string>
+    <string name="games_title">เลือกเกม</string>
+    <string name="game_pipe">เกมต่อท่อ</string>
+    <string name="game_trace">ฝึกเขียนตัวอักษร</string>
+    <string name="word_title">ฝึกเขียนคำศัพท์</string>
+    <string name="word_stars_total_desc">ดาวคำศัพท์ %1$d จาก %2$d ดวง</string>
+    <string name="word_level_done">คำ %1$s ผ่านแล้ว</string>
+    <string name="word_level_open">คำ %1$s</string>
+    <string name="trace_stars_total">%1$d / 52</string>
+    <string name="trace_stars_total_desc">ดาวทั้งหมด %1$d จาก 52 ดวง</string>
+    <string name="trace_title">ฝึกเขียนตัวอักษร</string>
+    <string name="trace_how_1">เริ่มที่จุดสีเขียว</string>
+    <string name="trace_how_2">ลากตามเส้นประ ทีละเส้น</string>
+    <string name="trace_how_3">เขียนไม่พลาด มอนสเตอร์จะทำลายตึก</string>
+    <string name="trace_found">ตึกพังแล้ว!</string>
+    <string name="trace_hug">เก่งมาก เขียนได้ถูกต้อง</string>
+    <string name="trace_level_done">ตัวอักษรที่ %1$d เขียนถูกแล้ว</string>
+    <string name="trace_level_open">ตัวอักษรที่ %1$d</string>
+    <string name="trace_hint_desc">ขอคำใบ้ ดูทางไปต่อ</string>
+    <string name="diff_easy">ง่าย</string>
+    <string name="diff_medium">กลาง</string>
+    <string name="diff_steady">มือนิ่ง</string>
+    <string name="trace_try_again">ลองใหม่อีกครั้งนะ</string>
+    <string name="trace_streak">ถูกติดกัน %1$d ครั้ง!</string>
+    <string name="trace_great">เก่งมาก!</string>
+    <string name="round_random_theme">สุ่ม 5 คำ (หมวดนี้)</string>
+    <string name="round_random_all">สุ่ม 5 คำ (ทุกหมวด)</string>
+    <string name="fruit_title">ผลไม้ปีศาจ!</string>
+    <string name="fruit_sub">ถูกครบทุกคำ นาวากินผลไม้…</string>
+    <string name="fruit_new">ใหม่!</string>
+    <string name="fruit_next">เล่นต่อ</string>
+    <string name="round_title">จบรอบแล้ว</string>
+    <string name="round_hint">เขียนผิดบางคำ ยังไม่ได้ผลไม้ ลองรอบใหม่เพื่อลุ้นนะ</string>
+    <string name="round_again">สุ่มรอบใหม่</string>
+    <string name="round_back">กลับ</string>
+</resources>

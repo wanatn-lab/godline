@@ -1,0 +1,58 @@
+package com.example.waterpipe.audio
+
+import android.content.Context
+import android.speech.tts.TextToSpeech
+import java.util.Locale
+
+/**
+ * Voice prompts through the device text-to-speech engine: Thai prompts, plus English for letter names.
+ * Silently does nothing if a language is not installed on the device.
+ */
+class Voice(context: Context) {
+    @Volatile var enabled: Boolean = true
+    @Volatile private var thReady = false
+    @Volatile private var enReady = false
+    private val thai = Locale("th", "TH")
+    private var tts: TextToSpeech? = try {
+        TextToSpeech(context.applicationContext) { status ->
+            val engine = tts
+            if (status == TextToSpeech.SUCCESS && engine != null) {
+                thReady = engine.isLanguageAvailable(thai) >= TextToSpeech.LANG_AVAILABLE
+                enReady = engine.isLanguageAvailable(Locale.US) >= TextToSpeech.LANG_AVAILABLE
+            }
+        }
+    } catch (_: Throwable) {
+        null
+    }
+
+    fun speak(text: String) {
+        if (!enabled || !thReady) return
+        try {
+            tts?.setLanguage(thai)
+            tts?.setSpeechRate(1f)
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "wp")
+        } catch (_: Throwable) { }
+    }
+
+    /** Read the letter name twice, with a short pause between repetitions. */
+    fun speakEnglish(text: String) {
+        if (!enabled || !enReady) return
+        try {
+            tts?.setLanguage(Locale.US)
+            tts?.setSpeechRate(0.85f)
+            val engine = tts ?: return
+            engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "letter-first")
+            engine.playSilentUtterance(350L, TextToSpeech.QUEUE_ADD, "letter-pause")
+            engine.speak(text, TextToSpeech.QUEUE_ADD, null, "letter-second")
+        } catch (_: Throwable) { }
+    }
+
+    fun stop() { try { tts?.stop() } catch (_: Throwable) { } }
+
+    fun release() {
+        try { tts?.shutdown() } catch (_: Throwable) { }
+        tts = null
+        thReady = false
+        enReady = false
+    }
+}

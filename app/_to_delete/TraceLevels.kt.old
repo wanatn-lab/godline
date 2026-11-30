@@ -1,0 +1,37 @@
+package com.example.waterpipe.domain.tracing
+
+/** The 15 tracing levels (design coordinates 1280x800). Waypoints are smoothed into a curve by [TracePath]. */
+object TraceLevels {
+    val all: List<TraceLevel> = listOf(
+        TraceLevel(1, listOf(Pt(140f, 450f), Pt(1040f, 450f)),
+            listOf(Obstacle(ObstacleKind.FlowerBed, 640f, 620f, 200f, 80f), Obstacle(ObstacleKind.Bush, 640f, 300f, 110f, 90f))),
+        TraceLevel(2, listOf(Pt(140f, 450f), Pt(450f, 450f), Pt(700f, 400f), Pt(920f, 450f), Pt(1140f, 450f)),
+            listOf(Obstacle(ObstacleKind.Rock, 400f, 610f, 90f, 70f), Obstacle(ObstacleKind.Puddle, 860f, 290f, 220f, 80f), Obstacle(ObstacleKind.Bush, 250f, 290f, 100f, 90f))),
+        TraceLevel(3, listOf(Pt(140f, 450.0f), Pt(240f, 475.4f), Pt(340f, 497.8f), Pt(440f, 514.6f), Pt(540f, 523.7f), Pt(640f, 524.1f), Pt(740f, 515.7f), Pt(840f, 499.6f), Pt(940f, 477.6f), Pt(1040f, 452.4f), Pt(1140f, 426.8f)),
+            listOf(Obstacle(ObstacleKind.Bush, 349f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 433f, 715f, 50f, 20f))),
+        TraceLevel(4, listOf(Pt(140f, 450.0f), Pt(240f, 480.7f), Pt(340f, 506.9f), Pt(440f, 524.8f), Pt(540f, 531.9f), Pt(640f, 527.2f), Pt(740f, 511.2f), Pt(840f, 486.3f), Pt(940f, 456.2f), Pt(1040f, 425.2f), Pt(1140f, 397.7f)),
+            listOf(Obstacle(ObstacleKind.Bush, 392f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 504f, 715f, 50f, 20f))),
+        TraceLevel(5, listOf(Pt(140f, 450.0f), Pt(240f, 486.4f), Pt(340f, 516.4f), Pt(440f, 534.8f), Pt(540f, 538.4f), Pt(640f, 526.6f), Pt(740f, 501.4f), Pt(840f, 467.2f), Pt(940f, 430.0f), Pt(1040f, 396.3f), Pt(1140f, 372.0f)),
+            listOf(Obstacle(ObstacleKind.Bush, 435f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 575f, 715f, 50f, 20f))),
+        TraceLevel(6, listOf(Pt(140f, 450.0f), Pt(240f, 492.5f), Pt(340f, 526.2f), Pt(440f, 544.2f), Pt(540f, 542.7f), Pt(640f, 522.0f), Pt(740f, 486.5f), Pt(840f, 443.4f), Pt(940f, 401.7f), Pt(1040f, 369.9f), Pt(1140f, 354.8f)),
+            listOf(Obstacle(ObstacleKind.Bush, 478f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 646f, 715f, 50f, 20f))),
+        TraceLevel(7, listOf(Pt(140f, 450.0f), Pt(240f, 499.1f), Pt(340f, 536.3f), Pt(440f, 552.7f), Pt(540f, 544.3f), Pt(640f, 513.1f), Pt(740f, 466.8f), Pt(840f, 416.3f), Pt(940f, 374.0f), Pt(1040f, 350.1f), Pt(1140f, 350.2f)),
+            listOf(Obstacle(ObstacleKind.Bush, 521f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 717f, 715f, 50f, 20f))),
+        TraceLevel(8, listOf(Pt(140f, 450.0f), Pt(240f, 506.0f), Pt(340f, 546.4f), Pt(440f, 559.9f), Pt(540f, 542.9f), Pt(640f, 499.9f), Pt(740f, 443.1f), Pt(840f, 388.2f), Pt(940f, 350.5f), Pt(1040f, 340.5f), Pt(1140f, 361.0f)),
+            listOf(Obstacle(ObstacleKind.Bush, 564f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 788f, 715f, 50f, 20f))),
+        TraceLevel(9, listOf(Pt(140f, 450.0f), Pt(240f, 513.3f), Pt(340f, 556.5f), Pt(440f, 565.8f), Pt(540f, 538.2f), Pt(640f, 482.6f), Pt(740f, 416.7f), Pt(840f, 361.3f), Pt(940f, 334.1f), Pt(1040f, 343.8f), Pt(1140f, 387.3f)),
+            listOf(Obstacle(ObstacleKind.Bush, 607f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 859f, 715f, 50f, 20f))),
+        TraceLevel(10, listOf(Pt(140f, 450.0f), Pt(240f, 521.0f), Pt(340f, 566.4f), Pt(440f, 569.9f), Pt(540f, 530.2f), Pt(640f, 461.7f), Pt(740f, 388.9f), Pt(840f, 338.1f), Pt(940f, 327.7f), Pt(1040f, 361.2f), Pt(1140f, 426.8f)),
+            listOf(Obstacle(ObstacleKind.Bush, 650f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 930f, 715f, 50f, 20f))),
+        TraceLevel(11, listOf(Pt(140f, 450.0f), Pt(240f, 529.0f), Pt(340f, 576.0f), Pt(440f, 572.1f), Pt(540f, 518.8f), Pt(640f, 437.7f), Pt(740f, 361.5f), Pt(840f, 321.2f), Pt(940f, 332.9f), Pt(1040f, 392.0f), Pt(1140f, 474.5f)),
+            listOf(Obstacle(ObstacleKind.Bush, 693f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 221f, 715f, 50f, 20f))),
+        TraceLevel(12, listOf(Pt(140f, 450.0f), Pt(240f, 537.3f), Pt(340f, 585.2f), Pt(440f, 572.2f), Pt(540f, 504.0f), Pt(640f, 411.5f), Pt(740f, 336.4f), Pt(840f, 312.5f), Pt(940f, 350.6f), Pt(1040f, 433.6f), Pt(1140f, 523.9f)),
+            listOf(Obstacle(ObstacleKind.Bush, 736f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 292f, 715f, 50f, 20f))),
+        TraceLevel(13, listOf(Pt(140f, 450.0f), Pt(240f, 545.9f), Pt(340f, 593.9f), Pt(440f, 569.9f), Pt(540f, 486.1f), Pt(640f, 384.2f), Pt(740f, 315.2f), Pt(840f, 313.6f), Pt(940f, 380.1f), Pt(1040f, 481.6f), Pt(1140f, 567.3f)),
+            listOf(Obstacle(ObstacleKind.Bush, 779f, 205f, 65f, 30f), Obstacle(ObstacleKind.Rock, 363f, 715f, 50f, 20f))),
+        TraceLevel(14, listOf(Pt(140f, 250f), Pt(900f, 250f), Pt(1040f, 350f), Pt(880f, 450f), Pt(300f, 450f), Pt(160f, 560f)),
+            listOf(Obstacle(ObstacleKind.FlowerBed, 560f, 350f, 300f, 40f), Obstacle(ObstacleKind.Puddle, 700f, 650f, 240f, 80f), Obstacle(ObstacleKind.Bush, 1000f, 570f, 110f, 90f), Obstacle(ObstacleKind.Rock, 400f, 650f, 90f, 70f))),
+        TraceLevel(15, listOf(Pt(140f, 650f), Pt(300f, 700f), Pt(480f, 650f), Pt(640f, 520f), Pt(640f, 380f), Pt(800f, 260f), Pt(1100f, 260f), Pt(1170f, 360f), Pt(1100f, 460f), Pt(860f, 460f), Pt(780f, 560f), Pt(860f, 650f), Pt(1140f, 650f)),
+            listOf(Obstacle(ObstacleKind.Puddle, 300f, 480f, 200f, 70f), Obstacle(ObstacleKind.Bush, 400f, 300f, 110f, 90f), Obstacle(ObstacleKind.Rock, 950f, 360f, 64f, 40f), Obstacle(ObstacleKind.Fence, 980f, 555f, 160f, 30f))),
+    )
+}

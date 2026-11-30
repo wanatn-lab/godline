@@ -1,0 +1,16 @@
+package com.example.waterpipe.ui.screens
+
+import androidx.compose.ui.input.pointer.PointerType
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class TraceInputTest {
+    @Test fun tracingOnlyAcceptsStylus() {
+        assertTrue(isTraceStylus(PointerType.Stylus))
+        assertFalse(isTraceStylus(PointerType.Touch))
+        assertFalse(isTraceStylus(PointerType.Mouse))
+        assertFalse(isTraceStylus(PointerType.Unknown))
+        assertFalse(isTraceStylus(PointerType.Eraser))
+    }
+}

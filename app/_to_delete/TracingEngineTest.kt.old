@@ -1,0 +1,105 @@
+package com.example.waterpipe.domain.tracing
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class TracingEngineTest {
+    private val l9 = TraceLevels.all[8]
+    private val l2 = TraceLevels.all[1]
+
+    private fun trace(state: TraceState, upTo: Float, step: Float = 20f): TraceState {
+        var s = state
+        var d = 0f
+        while (d <= upTo) { s = s.move(state.path.pointAt(d)).state; d += step }
+        return s
+    }
+
+    @Test fun orderedTracingWins() {
+        val s = trace(TraceState(l9).down(l9.path.start), l9.path.length)
+        assertTrue(s.move(l9.path.end).state.completed || s.completed)
+    }
+
+    @Test fun cannotStartFarFromTheStartMarker() {
+        val s = TraceState(l2).down(Pt(600f, 450f))
+        assertFalse(s.active)
+        assertEquals(0f, s.move(Pt(160f, 450f)).state.progress)
+    }
+
+    @Test fun toleranceAcceptsASlightlyOffTouchAndRejectsAFarOne() {
+        val s = TraceState(l2).down(Pt(140f, 450f))
+        assertTrue(s.move(Pt(200f, 450f + TraceRules.TOLERANCE - 4f)).state.progress > 0f)
+        val far = s.move(Pt(200f, 450f + TraceRules.TOLERANCE + 20f))
+        assertEquals(0f, far.state.progress)
+        assertTrue(far.becameInvalid)
+    }
+
+    @Test fun jumpingStraightToTheEndDoesNotWin() {
+        for (l in TraceLevels.all) {
+            val s = TraceState(l).down(l.path.start).move(l.path.end).state
+            assertFalse("level ${l.id}", s.completed)
+            assertEquals(0f, s.progress)
+        }
+    }
+
+    @Test fun cuttingAcrossTheMiddleIsRejected() {
+        // level 9 zigzags: go to the end of the first leg, then jump to the next peak
+        val s = trace(TraceState(l9).down(l9.path.start), 300f)
+        val jump = s.move(l9.path.pointAt(l9.path.length - 100f)).state
+        assertFalse(jump.completed)
+        assertTrue(jump.progress <= s.progress + 1f)
+    }
+
+    @Test fun leavingThePathPausesAndReportsOnce() {
+        val a = trace(TraceState(l2).down(l2.path.start), 300f)
+        val off1 = a.move(Pt(a.position.x, a.position.y + 200f))
+        assertTrue(off1.becameInvalid)
+        assertTrue(off1.state.offPath)
+        assertEquals(a.progress, off1.state.progress)
+        val off2 = off1.state.move(Pt(a.position.x, a.position.y + 220f))
+        assertFalse(off2.becameInvalid)
+        // coming back onto the line continues from the same place
+        val back = off2.state.move(Pt(a.position.x + 40f, a.position.y))
+        assertFalse(back.state.offPath)
+        assertTrue(back.state.progress > a.progress)
+    }
+
+    @Test fun liftingKeepsProgressAndResumingNeedsOnlyRoughAccuracy() {
+        val a = trace(TraceState(l2).down(l2.path.start), 400f)
+        val lifted = a.up()
+        assertEquals(a.progress, lifted.progress)
+        assertFalse(lifted.active)
+        // 100dp away from the last valid point is still close enough to resume
+        val resumed = lifted.down(Pt(lifted.position.x + 40f, lifted.position.y + 90f))
+        assertTrue(resumed.active)
+        assertTrue(resumed.move(Pt(lifted.position.x + 60f, lifted.position.y)).state.progress > a.progress)
+        // far away does not resume
+        assertFalse(lifted.down(Pt(900f, 450f)).active)
+    }
+
+    @Test fun progressNeverMovesBackwards() {
+        val a = trace(TraceState(l2).down(l2.path.start), 500f)
+        val b = a.move(l2.path.pointAt(a.progress - 40f)).state
+        assertEquals(a.progress, b.progress)
+    }
+
+    @Test fun resetRestartsOnlyThisLevel() {
+        val a = trace(TraceState(l2).down(l2.path.start), 500f)
+        val r = a.reset()
+        assertEquals(0f, r.progress)
+        assertFalse(r.completed)
+        assertEquals(l2, r.level)
+    }
+
+    @Test fun completedStateIgnoresFurtherInput() {
+        val done = trace(TraceState(l2).down(l2.path.start), l2.path.length + 20f)
+        assertTrue(done.completed)
+        assertEquals(done, done.move(Pt(0f, 0f)).state)
+    }
+
+    @Test fun hintPointsAheadAlongThePath() {
+        val h = TraceState(l2).hint()
+        assertEquals(l2.path.start, h.from)
+        assertTrue(h.to.x > h.from.x)
+        assertEquals(l2.path.pointAt(TraceRules.HINT_AHEAD).y, h.to.y, 0.01f)
+    }
+}

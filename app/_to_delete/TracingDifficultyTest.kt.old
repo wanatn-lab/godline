@@ -1,0 +1,68 @@
+package com.example.waterpipe.domain.tracing
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class TracingDifficultyTest {
+    private val l2 = TraceLevels.all[1]
+
+    private fun run(level: TraceLevel, d: TraceDifficulty, offset: Float): TraceState {
+        var s = TraceState(level, difficulty = d).down(level.path.start)
+        var x = 0f
+        while (x < level.path.length) {
+            val p = level.path.pointAt(x)
+            val q = level.path.pointAt(x + 6f)
+            val nx = -(q.y - p.y); val ny = q.x - p.x
+            val n = kotlin.math.hypot(nx, ny).coerceAtLeast(0.001f)
+            s = s.move(Pt(p.x + nx / n * offset, p.y + ny / n * offset)).state
+            x += 20f
+        }
+        return s
+    }
+
+    @Test fun corridorsGetNarrower() {
+        assertTrue(TraceDifficulty.Easy.tolerance > TraceDifficulty.Medium.tolerance)
+        assertTrue(TraceDifficulty.Medium.tolerance > TraceDifficulty.Steady.tolerance)
+        assertTrue(TraceDifficulty.Steady.tolerance >= 28f)
+    }
+
+    @Test fun everyLevelIsWinnableOnTheCentreLineAtEveryDifficulty() {
+        for (d in TraceDifficulty.entries) for (l in TraceLevels.all) assertTrue("${l.id} $d", run(l, d, 0f).completed)
+    }
+
+    @Test fun steadyRejectsAnOffsetThatEasyAccepts() {
+        assertTrue(run(l2, TraceDifficulty.Easy, 40f).completed)
+        assertFalse(run(l2, TraceDifficulty.Steady, 40f).completed)
+        assertTrue(run(l2, TraceDifficulty.Steady, 24f).completed)
+    }
+
+    @Test fun offPathStillOnlyPausesAtTheNarrowestSetting() {
+        val a = TraceState(l2, difficulty = TraceDifficulty.Steady).down(l2.path.start)
+        val off = a.move(Pt(200f, 450f + 45f))
+        assertTrue(off.becameInvalid)
+        assertEquals(0f, off.state.progress)
+        assertTrue(off.state.move(Pt(240f, 450f)).state.progress > 0f)
+    }
+
+    @Test fun resetKeepsTheChosenDifficulty() {
+        assertEquals(TraceDifficulty.Medium, TraceState(l2, difficulty = TraceDifficulty.Medium).reset().difficulty)
+    }
+
+    @Test fun savedDifficultyDefaultsWhenMissingOrCorrupt() {
+        assertEquals(TraceDifficulty.Easy, tracingProgressFromRaw(null, null, null).difficulty)
+        assertEquals(TraceDifficulty.Easy, tracingProgressFromRaw(null, null, 99).difficulty)
+        assertEquals(TraceDifficulty.Steady, tracingProgressFromRaw(null, null, 2).difficulty)
+    }
+
+    @Test fun changingDifficultyKeepsStarsAndClearKeepsDifficulty() {
+        val p = TracingProgress(setOf(1, 2)).copy(difficulty = TraceDifficulty.Medium)
+        assertEquals(2, p.stars)
+        assertEquals(TraceDifficulty.Medium, p.clearProgress().difficulty)
+    }
+
+    @Test fun obstaclesStayClearOfEvenTheWidestCorridor() {
+        for (l in TraceLevels.all) for (o in l.obstacles) {
+            assertTrue(l.path.points.minOf { o.distanceTo(it) } >= TraceDifficulty.Easy.tolerance)
+        }
+    }
+}

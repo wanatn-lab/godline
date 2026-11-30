@@ -1,0 +1,93 @@
+package com.example.waterpipe.domain.tracing
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class TracingLevelsTest {
+    private val levels = TraceLevels.all
+
+    @Test fun fifteenLevelsInOrder() {
+        assertEquals(15, levels.size)
+        assertEquals((1..15).toList(), levels.map { it.id })
+    }
+
+    @Test fun everyLevelHasADistinctPathAndObstacleLayout() {
+        assertEquals(15, levels.map { it.waypoints }.toSet().size)
+        assertEquals(15, levels.map { it.obstacles }.toSet().size)
+        assertTrue(levels.all { it.obstacles.isNotEmpty() })
+    }
+
+    @Test fun pathStaysInsideThePlayArea() {
+        for (l in levels) for (p in l.path.points) {
+            assertTrue("level ${l.id} $p", p.x in 96f..1184f && p.y in 180f..745f)
+        }
+    }
+
+    @Test fun obstaclesNeverTouchTheTracingCorridor() {
+        val need = TraceRules.TOLERANCE + 6f
+        for (l in levels) for (o in l.obstacles) {
+            val d = l.path.points.minOf { o.distanceTo(it) }
+            assertTrue("level ${l.id} ${o.kind} clearance $d", d >= need)
+            assertTrue(o.distanceTo(l.path.start) >= need && o.distanceTo(l.path.end) >= need)
+        }
+    }
+
+    @Test fun differentPartsOfThePathDoNotOverlapTheirCorridors() {
+        for (l in levels) {
+            val pts = l.path.points
+            val cum = l.path.cumulative
+            var i = 0
+            while (i < pts.size) {
+                var j = i + 1
+                while (j < pts.size) {
+                    if (cum[j] - cum[i] > 320f) assertTrue("level ${l.id}", pts[i].dist(pts[j]) >= 2 * TraceRules.TOLERANCE)
+                    j += 3
+                }
+                i += 3
+            }
+        }
+    }
+
+    @Test fun difficultyGrowsWithLength() {
+        val len = levels.map { it.path.length }
+        assertEquals(len.minOrNull(), len.first())
+        assertEquals(len.maxOrNull(), len.last())
+        assertTrue(len[1] > len[0])
+        assertTrue(len.takeLast(5).average() > len.take(5).average())
+        assertTrue(len.zipWithNext().all { (a, b) -> b > a })
+    }
+
+    @Test fun firstLevelsAreStraightAndLaterOnesTurn() {
+        assertTrue(levels[0].waypoints.map { it.y }.toSet().size == 1)
+        assertTrue(levels[1].waypoints.map { it.y }.toSet().size > 1)
+        assertTrue(levels.drop(2).all { l -> l.waypoints.map { it.y }.toSet().size > 1 })
+        assertTrue(levels.last().waypoints.size >= 10)
+    }
+
+    @Test fun everyLevelCanBeWonByTracingTheCentreLine() {
+        for (l in levels) {
+            var s = TraceState(l).down(l.path.start)
+            var d = 0f
+            while (d < l.path.length) { s = s.move(l.path.pointAt(d)).state; d += 20f }
+            s = s.move(l.path.end).state
+            assertTrue("level ${l.id}", s.completed)
+        }
+    }
+
+    @Test fun wideCorridorStillWinsWhenOffsetByFortyDp() {
+        for (l in levels) {
+            var s = TraceState(l).down(l.path.start)
+            var d = 0f
+            while (d < l.path.length) {
+                val p = l.path.pointAt(d)
+                val q = l.path.pointAt(d + 6f)
+                // shift perpendicular to the direction of travel
+                val nx = -(q.y - p.y); val ny = q.x - p.x
+                val n = kotlin.math.hypot(nx, ny).coerceAtLeast(0.001f)
+                s = s.move(Pt(p.x + nx / n * 40f, p.y + ny / n * 40f)).state
+                d += 20f
+            }
+            assertTrue("level ${l.id}", s.completed)
+        }
+    }
+}
