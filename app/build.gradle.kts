@@ -9,11 +9,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.godline.thaiplantzombie"
+        applicationId = "com.example.momyishere"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 7
+        versionName = "1.6.0"
     }
 
     signingConfigs {
@@ -22,7 +22,7 @@ android {
             if (ks != null) {
                 storeFile = file(ks)
                 storePassword = System.getenv("GL_KS_PASS")
-                keyAlias = "godline"
+                keyAlias = System.getenv("GL_KS_ALIAS") ?: "godline"
                 keyPassword = System.getenv("GL_KS_PASS")
             }
         }

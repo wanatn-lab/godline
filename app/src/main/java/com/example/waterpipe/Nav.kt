@@ -47,10 +47,26 @@ fun AppNav(vm: AppViewModel) {
     val progress by vm.progress.collectAsState()
     val tracing by vm.tracing.collectAsState()
     val words by vm.words.collectAsState()
-    NavHost(navController = nav, startDestination = "thai") {
+    NavHost(navController = nav, startDestination = "pick") {
+        composable("pick") {
+            DesignBox {
+                Text("God Line", color = C.TextBrown, fontSize = 80.sp, fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center, modifier = Modifier.at(240, 90, 800, 120))
+                com.example.waterpipe.ui.components.ChunkyButton("English  A–Z", { nav.navigate("home") }, 560f, 150f,
+                    com.example.waterpipe.ui.components.Tone.Primary, Modifier.at(360, 270, 560, 160), fontSize = 52)
+                com.example.waterpipe.ui.components.ChunkyButton("ไทย  ก–ฮ", { nav.navigate("thai") }, 560f, 150f,
+                    com.example.waterpipe.ui.components.Tone.Primary, Modifier.at(360, 480, 560, 160), fontSize = 52)
+            }
+        }
         composable("thai") {
-            // Thai edition: no game music/effects (the voice reads the letter name), voice on.
-            androidx.compose.runtime.LaunchedEffect(Unit) { vm.setMusic(false); vm.setSfx(false); vm.setVoice(true) }
+            // Thai mode: no game music/effects while the voice reads the letter name; restored on leaving (not saved).
+            androidx.compose.runtime.DisposableEffect(Unit) {
+                vm.music.setEnabled(false); vm.sfx.enabled = false; vm.voice.enabled = true
+                onDispose {
+                    val p = vm.progress.value
+                    vm.music.setEnabled(p.music); vm.sfx.enabled = p.sfx; vm.voice.enabled = p.voice
+                }
+            }
             com.example.waterpipe.ui.screens.ThaiGameScreen(speak = { vm.voice.speak(it) })
         }
         composable("home") {
