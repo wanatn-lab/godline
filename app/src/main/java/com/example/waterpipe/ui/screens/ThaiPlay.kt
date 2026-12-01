@@ -58,11 +58,12 @@ import kotlin.math.min
 import kotlin.math.sin
 
 private const val GROUND_Y = 700f
+// Layout (landscape): writing panel at the far left, flower in the middle (stem x=600), zombies walk in from the far right.
 // Fail-soft pressure: the zombie's walking time is set per letter/zombie/wave (see baseSec in ThaiTrace). Strokes are kept when it eats.
 // A wave = this many letters; the last zombie of a wave carries a flag (like the flag zombie in Plants vs. Zombies).
 private const val WAVE_SIZE = 5
-private const val ZOMBIE_START = 1120f
-private const val ZOMBIE_STOP = 430f
+private const val ZOMBIE_START = 1230f
+private const val ZOMBIE_STOP = 860f
 private val InkColor = Color(0xFF5A3A1E)
 /** One zombie type. [posed] = has its own walk/eat/hit art; otherwise one still image is animated by code. */
 private class ZKind(
@@ -261,14 +262,14 @@ private fun ThaiTrace(
         Text("ระลอก ${(number - 1) / WAVE_SIZE + 1} · $number/$total", color = InkColor, fontSize = 32.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.at(48, 40, 420, 50))
         Text(letter.label, color = InkColor, fontSize = 64.sp, fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center, modifier = Modifier.at(540, 40, 200, 100))
+            textAlign = TextAlign.Center, modifier = Modifier.at(115, 40, 200, 100))
         if (eating) {
             Text("โอ๊ะ! ซอมบี้หิว ลองใหม่อีกทีนะ", color = InkColor, fontSize = 48.sp, fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center, modifier = Modifier.at(290, 620, 700, 80))
+                textAlign = TextAlign.Center, modifier = Modifier.at(480, 60, 760, 80))
         }
         if (phase >= 1) {
             Text(letter.speech, color = InkColor, fontSize = 56.sp, fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center, modifier = Modifier.at(340, 620, 600, 90))
+                textAlign = TextAlign.Center, modifier = Modifier.at(20, 660, 420, 90))
         }
     }
 }
@@ -319,7 +320,7 @@ private fun DrawScope.drawThaiScene(
         else -> 0f
     }
     val lunge = if (phase == 2) 24f * sin(seg(a, 0.04f, 0.16f) * Math.PI.toFloat()) else 0f
-    val plantX = 170f + lunge
+    val plantX = 600f + lunge
     // being eaten: the flower looks scared, shakes and shrinks a little, then pops back
     val squash = if (eating) 1f - 0.25f * sin(seg(eatP, 0.25f, 0.75f) * Math.PI.toFloat()) else 1f
     val shake = if (eating && eatP in 0.2f..0.8f) 8f * sin(clock * 40f) else 0f

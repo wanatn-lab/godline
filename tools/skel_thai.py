@@ -7,6 +7,8 @@ from skimage.morphology import skeletonize
 CH="กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ"
 SP=dict(zip(CH,"ไก่ ไข่ ขวด ควาย คน ระฆัง งู จาน ฉิ่ง ช้าง โซ่ เฌอ หญิง ชฎา ปฏัก ฐาน มณโฑ ผู้เฒ่า เณร เด็ก เต่า ถุง ทหาร ธง หนู ใบไม้ ปลา ผึ้ง ฝา พาน ฟัน สำเภา ม้า ยักษ์ เรือ ลิง แหวน ศาลา ฤๅษี เสือ หีบ จุฬา อ่าง นกฮูก".split()))
 S=700
+from scipy import ndimage
+LOW_HEAD=set('ฎฏ')   # sources say these start with the loop at the bottom
 font=ImageFont.truetype(sys.argv[1],S)
 NB=[(-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1)]
 def render(c):
@@ -30,7 +32,7 @@ def prune(sk,L):
                 for p in path[:-1]: sk[p]=False
         sk=skeletonize(sk)
     return sk
-def walk(sk, start, vis):
+def walk(sk, start, vis, left_first=False):
     path=[start];vis.add(start);cur=start
     while True:
         recent=path[-4:-1]
@@ -41,6 +43,8 @@ def walk(sk, start, vis):
                 if any(max(abs(q[0]-r[0]),abs(q[1]-r[1]))<=1 for r in recent): continue
                 cand.append(q)
         if not cand: break
+        if left_first and len(path)==1:
+            cand.sort(key=lambda q:q[1]-cur[1]); cand=cand[:1]   # head goes anticlockwise: leave the top point to the left
         if len(cand)>1 and len(path)>=10:
             d0=(cur[0]-path[-10][0],cur[1]-path[-10][1]); n0=math.hypot(*d0) or 1
             def sc(q):
@@ -81,13 +85,28 @@ for c in CH:
     g=glyphs[c]
     sk=prune(skeletonize(g),int(S*0.05))
     vis=set(); strokes=[]
+    # head = the loop (hole): start at its top point, run anticlockwise; letters without a loop (ก ธ) fall back to top-left
+    lab,n=ndimage.label(~g); border=set(lab[0,:])|set(lab[-1,:])|set(lab[:,0])|set(lab[:,-1])
+    holes=[]
+    for i in range(1,n+1):
+        if i in border: continue
+        ys,xs=np.where(lab==i)
+        if len(ys)>int(S*S*0.0006): holes.append((ys.mean(),xs.mean(),np.sqrt(len(ys)/np.pi)))
+    if holes:
+        hy,hx,hr=(max(holes) if c in LOW_HEAD else min(holes))
+        ring=[(y,x) for y,x in zip(*np.where(sk))]
+        st=min(ring,key=lambda p:(p[0]-(hy-hr*1.4))**2+(p[1]-hx)**2)
+        path=walk(sk,st,vis,left_first=True)
+        if len(path)>=int(S*0.06): strokes.append(path)
     while True:
         rem=[(y,x) for y,x in zip(*np.where(sk)) if (y,x) not in vis]
         if len(rem)<int(S*0.06): break
         ends=[p for p in rem if deg(sk,*p)==1 and not any((p[0]+dy,p[1]+dx) in vis for dy,dx in NB)]
         pool=ends if ends else rem
-        if strokes and ends:   # continue near the previous stroke end
-            e=strokes[-1][-1]; pool=sorted(ends,key=lambda p:(p[0]-e[0])**2+(p[1]-e[1])**2)[:1]
+        if strokes:   # continue from the drawn part: an undrawn pixel touching it, nearest to where the last stroke ended
+            e=strokes[-1][-1]
+            touch=[p for p in rem if any((p[0]+dy,p[1]+dx) in vis for dy,dx in NB+[(-2,0),(2,0),(0,-2),(0,2)])]
+            pool=sorted(touch or ends or rem,key=lambda p:(p[0]-e[0])**2+(p[1]-e[1])**2)[:1]
         else:
             pool=[min(pool,key=lambda p:p[0]*1.0+p[1]*0.6)]   # top-left first
         path=walk(sk,pool[0],vis)
