@@ -58,6 +58,10 @@ import kotlin.math.min
 import kotlin.math.sin
 
 private const val GROUND_Y = 700f
+// Fail-soft pressure: seconds the zombie needs to walk to the flower (tune here). Strokes are kept when it eats.
+private const val ZOMBIE_SECONDS = 90f
+private const val ZOMBIE_START = 1120f
+private const val ZOMBIE_STOP = 430f
 private val InkColor = Color(0xFF5A3A1E)
 private val DoneColor = Color(0xFF2E7D32)
 
@@ -118,16 +122,35 @@ private fun ThaiTrace(
     val attack = remember { Animatable(0f) }
     var clock by remember { mutableFloatStateOf(0f) }
     var frame by remember { mutableLongStateOf(0L) }
+    var zombieX by remember { mutableFloatStateOf(ZOMBIE_START) }
+    var eating by remember { mutableStateOf(false) }
+    val eat = remember { Animatable(0f) }
 
     LaunchedEffect(Unit) {
         var last = 0L
         while (true) {
             withFrameNanos { now ->
-                if (last != 0L) clock += ((now - last) / 1_000_000_000f).coerceAtMost(0.05f)
+                val dt = if (last != 0L) ((now - last) / 1_000_000_000f).coerceAtMost(0.05f) else 0f
+                clock += dt
                 last = now
+                // the zombie keeps walking toward the flower while the child writes
+                if (phase == 0 && !eating && !st.finished) {
+                    zombieX -= (ZOMBIE_START - ZOMBIE_STOP) / ZOMBIE_SECONDS * dt
+                    if (zombieX <= ZOMBIE_STOP) { zombieX = ZOMBIE_STOP; eating = true }
+                }
                 frame++
             }
         }
+    }
+
+    // zombie reached the flower: soft cartoon "gulp", then it walks back and the child tries again (strokes are kept)
+    LaunchedEffect(eating) {
+        if (!eating) return@LaunchedEffect
+        eat.snapTo(0f)
+        eat.animateTo(1f, tween(2200, easing = LinearEasing))
+        zombieX = ZOMBIE_START
+        eat.snapTo(0f)
+        eating = false
     }
 
     LaunchedEffect(st.finished) {
@@ -169,7 +192,7 @@ private fun ThaiTrace(
         ) {
             scale(density, Offset.Zero) {
                 frame // read so the canvas redraws every frame
-                drawThaiScene(st, phase, attack.value, clock, plant, plantShoot, zombie)
+                drawThaiScene(st, phase, attack.value, clock, plant, plantShoot, zombie, zombieX, if (eating) eat.value else 0f, eating)
             }
         }
 
@@ -177,6 +200,10 @@ private fun ThaiTrace(
             modifier = Modifier.at(48, 40, 200, 50))
         Text(letter.label, color = InkColor, fontSize = 64.sp, fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center, modifier = Modifier.at(540, 40, 200, 100))
+        if (eating) {
+            Text("โอ๊ะ! ซอมบี้หิว ลองใหม่อีกทีนะ", color = InkColor, fontSize = 48.sp, fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center, modifier = Modifier.at(290, 620, 700, 80))
+        }
         if (phase >= 1) {
             Text(letter.speech, color = InkColor, fontSize = 56.sp, fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center, modifier = Modifier.at(340, 620, 600, 90))
@@ -194,10 +221,79 @@ private fun DrawScope.blit(img: ImageBitmap, centerX: Float, bottomY: Float, h: 
     )
 }
 
-private fun DrawScope.drawThaiScene(st: LetterState, phase: Int, a: Float, clock: Float, plant: ImageBitmap, plantShoot: ImageBitmap, zombie: ImageBitmap) {
+private fun DrawScope.drawThaiScene(
+    st: LetterState, phase: Int, a: Float, clock: Float, plant: ImageBitmap, plantShoot: ImageBitmap, zombie: ImageBitmap,
+    zombieX: Float, eatP: Float, eating: Boolean,
+) {
     val letter = st.letter
     // ground
     drawRect(Color(0x33000000), Offset(0f, GROUND_Y), Size(1280f, 6f))
+
+    // plant (left): bobs gently; cheers while its name is read; leans forward when it shoots
+    val period = 1.6f
+    val shotT = (clock % period) / period                 // 0..1 inside the current continuous shot
+    val autoFire = phase <= 1 && !eating
+    val bob = when (phase) {
+        0 -> 4f * abs(sin(clock * 2.2f))
+        1 -> 14f * abs(sin(clock * 5f))
+        else -> 0f
+    }
+    val lunge = if (phase == 2) 24f * sin(seg(a, 0.04f, 0.16f) * Math.PI.toFloat()) else 0f
+    val plantX = 170f + lunge
+    // being eaten: the flower shakes and shrinks a little, then pops back
+    val squash = if (eating) 1f - 0.25f * sin(seg(eatP, 0.25f, 0.75f) * Math.PI.toFloat()) else 1f
+    val shake = if (eating && eatP in 0.2f..0.8f) 8f * sin(clock * 40f) else 0f
+    // both poses share one canvas, so the feet stay in place when the pose changes; anchor 0.34 = the stem
+    val shooting = (phase == 2 && a >= 0.03f && a <= 0.42f) || (autoFire && shotT < 0.2f)
+    blit(if (shooting) plantShoot else plant, plantX + shake, GROUND_Y - bob, 450f * squash, anchor = 0.34f)
+
+    // zombie (right): walks toward the flower; when it arrives it lunges at the flower (soft, no gore)
+    val lungeZ = if (eating) -50f * sin(seg(eatP, 0.1f, 0.5f) * Math.PI.toFloat()) else 0f
+    val zx = zombieX + lungeZ
+    val sway = if (phase == 2 && a > 0.36f) 0f else 6f * sin(clock * 3f)
+    val hit = seg(a, 0.36f, 0.9f)
+    val zAlpha = if (phase == 2) 1f - seg(a, 0.6f, 0.95f) else 1f
+    val zAngle = if (phase == 2) 80f * hit else sway
+    val zHop = if (phase <= 1 && !eating) 5f * abs(sin(clock * 4f)) else 0f
+    rotate(zAngle, Offset(zx, GROUND_Y)) {
+        blit(zombie, zx + 80f * hit, GROUND_Y - zHop, 500f, zAlpha.coerceIn(0f, 1f))
+    }
+
+    // the flower keeps shooting fireballs at the approaching zombie
+    if (autoFire && shotT in 0.1f..0.55f) {
+        val f = seg(shotT, 0.1f, 0.55f)
+        val x0 = plantX + 250f
+        val sx = x0 + (zx - 90f - x0) * f
+        val sy = GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat())
+        for (k in 3 downTo 1) {
+            drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), 24f - k * 4f, Offset(sx - k * 28f, sy + k * 3f))
+        }
+        drawCircle(Color(0xFFFF6D00), 30f, Offset(sx, sy))
+        drawCircle(Color(0xFFFFEB3B), 17f, Offset(sx, sy))
+    }
+    if (autoFire && shotT in 0.55f..0.7f) {
+        val fl = seg(shotT, 0.55f, 0.7f)
+        drawCircle(Color(0xFFFFEB3B).copy(alpha = 0.6f * (1f - fl)), 30f + 60f * fl, Offset(zx - 70f, GROUND_Y - 240f))
+    }
+
+    // success: the big final fireball defeats the zombie where it stands
+    if (phase == 2) {
+        if (a >= 0.12f && a <= 0.36f) {
+            val f = seg(a, 0.12f, 0.36f)
+            val x0 = plantX + 250f
+            val sx = x0 + (zx - 90f - x0) * f
+            val sy = GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat())
+            for (k in 3 downTo 1) {
+                drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), 24f - k * 4f, Offset(sx - k * 28f, sy + k * 3f))
+            }
+            drawCircle(Color(0xFFFF6D00), 30f, Offset(sx, sy))
+            drawCircle(Color(0xFFFFEB3B), 17f, Offset(sx, sy))
+        }
+        val flash = seg(a, 0.36f, 0.52f)
+        if (flash > 0f && flash < 1f) {
+            drawCircle(Color(0xFFFFEB3B).copy(alpha = 0.75f * (1f - flash)), 40f + 110f * flash, Offset(zx - 60f, GROUND_Y - 280f))
+        }
+    }
 
     // letter panel
     drawRoundRect(Color.White.copy(alpha = 0.55f), Offset(ThaiBox.X - 40f, ThaiBox.Y - 40f), Size(ThaiBox.W + 80f, ThaiBox.H + 80f), CornerRadius(40f))
@@ -249,47 +345,5 @@ private fun DrawScope.drawThaiScene(st: LetterState, phase: Int, a: Float, clock
             close()
         }
         drawPath(tri, Color(0xFFE53935))
-    }
-
-    // plant (left): bobs gently; cheers while its name is read; leans forward when it shoots
-    val bob = when (phase) {
-        0 -> 4f * abs(sin(clock * 2.2f))
-        1 -> 14f * abs(sin(clock * 5f))
-        else -> 0f
-    }
-    val lunge = if (phase == 2) 24f * sin(seg(a, 0.04f, 0.16f) * Math.PI.toFloat()) else 0f
-    val plantX = 170f + lunge
-    // both poses share one canvas, so the feet stay in place when the pose changes; anchor 0.34 = the stem
-    val shooting = phase == 2 && a >= 0.03f && a <= 0.42f
-    blit(if (shooting) plantShoot else plant, plantX, GROUND_Y - bob, 450f, anchor = 0.34f)
-
-    // zombie (right): walks closer while the child writes, but never reaches the plant
-    val zx = if (phase == 0) 1070f - 60f * st.fraction else 1010f
-    val sway = if (phase == 2 && a > 0.36f) 0f else 6f * sin(clock * 3f)
-    val hit = seg(a, 0.36f, 0.9f)
-    val zAlpha = if (phase == 2) 1f - seg(a, 0.6f, 0.95f) else 1f
-    val zAngle = if (phase == 2) 80f * hit else sway
-    val zHop = if (phase == 0) 5f * abs(sin(clock * 4f)) else 0f
-    rotate(zAngle, Offset(zx, GROUND_Y)) {
-        blit(zombie, zx + 80f * hit, GROUND_Y - zHop, 500f, zAlpha.coerceIn(0f, 1f))
-    }
-
-    // a fireball flies from the plant's mouth to the zombie, then a flash
-    if (phase == 2) {
-        if (a >= 0.12f && a <= 0.36f) {
-            val f = seg(a, 0.12f, 0.36f)
-            val x0 = plantX + 250f
-            val sx = x0 + (zx - 90f - x0) * f
-            val sy = GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat())
-            for (k in 3 downTo 1) {
-                drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), 24f - k * 4f, Offset(sx - k * 28f, sy + k * 3f))
-            }
-            drawCircle(Color(0xFFFF6D00), 30f, Offset(sx, sy))
-            drawCircle(Color(0xFFFFEB3B), 17f, Offset(sx, sy))
-        }
-        val flash = seg(a, 0.36f, 0.52f)
-        if (flash > 0f && flash < 1f) {
-            drawCircle(Color(0xFFFFEB3B).copy(alpha = 0.75f * (1f - flash)), 40f + 110f * flash, Offset(zx - 60f, GROUND_Y - 280f))
-        }
     }
 }
