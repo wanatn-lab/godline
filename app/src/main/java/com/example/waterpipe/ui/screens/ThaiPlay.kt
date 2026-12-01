@@ -65,6 +65,27 @@ private const val ZOMBIE_SECONDS = 90f
 private const val ZOMBIE_START = 1120f
 private const val ZOMBIE_STOP = 430f
 private val InkColor = Color(0xFF5A3A1E)
+/** All bitmaps used by the Thai scene (drafts from the design team, normalised by tools/prep_art.py). */
+private class ThaiArt(
+    val bg: ImageBitmap, val plant: ImageBitmap, val plantShoot: ImageBitmap, val plantCheer: ImageBitmap, val plantScared: ImageBitmap,
+    val zWalk: List<ImageBitmap>, val zEat: ImageBitmap, val zHit: ImageBitmap,
+    val zfWalk: List<ImageBitmap>, val zfHit: ImageBitmap,
+    val fire: ImageBitmap, val hit: ImageBitmap, val poof: ImageBitmap,
+)
+
+@Composable
+private fun rememberThaiArt(): ThaiArt = ThaiArt(
+    ImageBitmap.imageResource(R.drawable.thai_bg), ImageBitmap.imageResource(R.drawable.thai_plant),
+    ImageBitmap.imageResource(R.drawable.thai_plant_shoot), ImageBitmap.imageResource(R.drawable.thai_plant_cheer),
+    ImageBitmap.imageResource(R.drawable.thai_plant_scared),
+    listOf(ImageBitmap.imageResource(R.drawable.thai_zombie_walk1), ImageBitmap.imageResource(R.drawable.thai_zombie_walk2)),
+    ImageBitmap.imageResource(R.drawable.thai_zombie_eat), ImageBitmap.imageResource(R.drawable.thai_zombie_hit),
+    listOf(ImageBitmap.imageResource(R.drawable.thai_zflag_walk1), ImageBitmap.imageResource(R.drawable.thai_zflag_walk2)),
+    ImageBitmap.imageResource(R.drawable.thai_zflag_hit),
+    ImageBitmap.imageResource(R.drawable.thai_fx_fire), ImageBitmap.imageResource(R.drawable.thai_fx_hit),
+    ImageBitmap.imageResource(R.drawable.thai_fx_poof),
+)
+
 private val DoneColor = Color(0xFF2E7D32)
 
 private fun Offset.toPt() = Pt(x, y)
@@ -83,9 +104,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
     var index by remember { mutableIntStateOf(prefs.getInt("index", 0).coerceIn(0, letters.size - 1)) }
     var roundDone by remember { mutableStateOf(false) }
     var waveDone by remember { mutableStateOf(false) }
-    val plant = ImageBitmap.imageResource(R.drawable.thai_plant)
-    val plantShoot = ImageBitmap.imageResource(R.drawable.thai_plant_shoot)
-    val zombie = ImageBitmap.imageResource(R.drawable.thai_zombie)
+    val art = rememberThaiArt()
 
     if (roundDone) {
         DesignBox {
@@ -109,7 +128,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
         }
     } else {
         key(index) {
-            ThaiTrace(letters[index], index + 1, letters.size, plant, plantShoot, zombie, speak) {
+            ThaiTrace(letters[index], index + 1, letters.size, art, speak) {
                 val next = index + 1
                 if (next >= letters.size) {
                     prefs.edit().putInt("index", 0).apply()
@@ -126,7 +145,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
 
 @Composable
 private fun ThaiTrace(
-    letter: Letter, number: Int, total: Int, plant: ImageBitmap, plantShoot: ImageBitmap, zombie: ImageBitmap,
+    letter: Letter, number: Int, total: Int, art: ThaiArt,
     speak: (String) -> Unit, onDone: () -> Unit,
 ) {
     var st by remember { mutableStateOf(LetterState.start(letter, TraceDifficulty.Easy)) }
@@ -204,7 +223,7 @@ private fun ThaiTrace(
         ) {
             scale(density, Offset.Zero) {
                 frame // read so the canvas redraws every frame
-                drawThaiScene(st, phase, attack.value, clock, plant, plantShoot, zombie, zombieX, if (eating) eat.value else 0f, eating,
+                drawThaiScene(st, phase, attack.value, clock, art, zombieX, if (eating) eat.value else 0f, eating,
                     isFlag = number % WAVE_SIZE == 0 || number == total)
             }
         }
@@ -234,15 +253,31 @@ private fun DrawScope.blit(img: ImageBitmap, centerX: Float, bottomY: Float, h: 
     )
 }
 
+/** Draw an image centred on (cx, cy), [w] wide. */
+private fun DrawScope.stamp(img: ImageBitmap, cx: Float, cy: Float, w: Float, alpha: Float = 1f) {
+    val h = w * img.height / img.width
+    drawImage(img, srcOffset = IntOffset.Zero, srcSize = IntSize(img.width, img.height),
+        dstOffset = IntOffset((cx - w / 2).toInt(), (cy - h / 2).toInt()), dstSize = IntSize(w.toInt(), h.toInt()),
+        alpha = alpha.coerceIn(0f, 1f), filterQuality = FilterQuality.Medium)
+}
+
+/** Fireball sprite: the ball (about 78% across, 49% down in the image) sits on (sx, sy); the tail trails to the left. */
+private fun DrawScope.fireball(img: ImageBitmap, sx: Float, sy: Float, power: Float) {
+    val w = 180f * power
+    val h = w * img.height / img.width
+    drawImage(img, srcOffset = IntOffset.Zero, srcSize = IntSize(img.width, img.height),
+        dstOffset = IntOffset((sx - 0.78f * w).toInt(), (sy - 0.49f * h).toInt()), dstSize = IntSize(w.toInt(), h.toInt()),
+        filterQuality = FilterQuality.Medium)
+}
+
 private fun DrawScope.drawThaiScene(
-    st: LetterState, phase: Int, a: Float, clock: Float, plant: ImageBitmap, plantShoot: ImageBitmap, zombie: ImageBitmap,
+    st: LetterState, phase: Int, a: Float, clock: Float, art: ThaiArt,
     zombieX: Float, eatP: Float, eating: Boolean, isFlag: Boolean,
 ) {
     val letter = st.letter
-    // ground
-    drawRect(Color(0x33000000), Offset(0f, GROUND_Y), Size(1280f, 6f))
+    drawImage(art.bg, srcOffset = IntOffset.Zero, srcSize = IntSize(art.bg.width, art.bg.height),
+        dstOffset = IntOffset.Zero, dstSize = IntSize(1280, 800), filterQuality = FilterQuality.Medium)
 
-    // plant (left): bobs gently; cheers while its name is read; leans forward when it shoots
     // the more strokes are written, the bigger the plant's fire
     val power = 0.6f + 0.9f * (if (phase >= 1) 1f else st.fraction.coerceIn(0f, 1f))
     val period = 1.6f
@@ -255,47 +290,52 @@ private fun DrawScope.drawThaiScene(
     }
     val lunge = if (phase == 2) 24f * sin(seg(a, 0.04f, 0.16f) * Math.PI.toFloat()) else 0f
     val plantX = 170f + lunge
-    // being eaten: the flower shakes and shrinks a little, then pops back
+    // being eaten: the flower looks scared, shakes and shrinks a little, then pops back
     val squash = if (eating) 1f - 0.25f * sin(seg(eatP, 0.25f, 0.75f) * Math.PI.toFloat()) else 1f
     val shake = if (eating && eatP in 0.2f..0.8f) 8f * sin(clock * 40f) else 0f
-    // both poses share one canvas, so the feet stay in place when the pose changes; anchor 0.34 = the stem
     val shooting = (phase == 2 && a >= 0.03f && a <= 0.42f) || (autoFire && shotT < 0.2f)
-    blit(if (shooting) plantShoot else plant, plantX + shake, GROUND_Y - bob, 450f * squash, anchor = 0.34f)
+    // every pose shares the same stem position (34% of the width) so the flower does not jump when the pose changes
+    val plantImg = when {
+        eating -> art.plantScared
+        shooting -> art.plantShoot
+        phase == 1 -> art.plantCheer
+        else -> art.plant
+    }
+    blit(plantImg, plantX + shake, GROUND_Y - bob, 450f * squash, anchor = 0.34f)
 
     // zombie (right): walks toward the flower; when it arrives it lunges at the flower (soft, no gore)
     val lungeZ = if (eating) -50f * sin(seg(eatP, 0.1f, 0.5f) * Math.PI.toFloat()) else 0f
     val zx = zombieX + lungeZ
-    val sway = if (phase == 2 && a > 0.36f) 0f else 6f * sin(clock * 3f)
     val hit = seg(a, 0.36f, 0.9f)
+    val knocked = phase == 2 && a >= 0.36f
+    val walking = phase == 0 && !eating
+    val frame = if (walking) ((clock * 4f).toInt() % 2) else 0
+    val zImg = when {
+        knocked -> if (isFlag) art.zfHit else art.zHit
+        eating && !isFlag -> art.zEat
+        isFlag -> art.zfWalk[frame]
+        else -> art.zWalk[frame]
+    }
     val zAlpha = if (phase == 2) 1f - seg(a, 0.6f, 0.95f) else 1f
-    val zAngle = if (phase == 2) 80f * hit else sway
-    val zHop = if (phase <= 1 && !eating) 5f * abs(sin(clock * 4f)) else 0f
+    val zAngle = if (phase == 2) 20f * hit else 0f
+    val zHop = if (walking) 5f * abs(sin(clock * 4f)) else 0f
     rotate(zAngle, Offset(zx, GROUND_Y)) {
-        blit(zombie, zx + 80f * hit, GROUND_Y - zHop, 500f, zAlpha.coerceIn(0f, 1f))
-        if (isFlag) {     // flag zombie: a plain pole and flag, no extra art needed
-            val fx = zx + 110f + 80f * hit
-            val fy = GROUND_Y - zHop
-            drawRect(Color(0xFF6D4C41), Offset(fx, fy - 560f), Size(8f, 300f))
-            drawPath(Path().apply { moveTo(fx + 8f, fy - 560f); lineTo(fx + 100f, fy - 530f); lineTo(fx + 8f, fy - 495f); close() },
-                Color(0xFFE53935).copy(alpha = zAlpha.coerceIn(0f, 1f)))
-        }
+        blit(zImg, zx + 60f * hit, GROUND_Y - zHop, 500f, zAlpha.coerceIn(0f, 1f))
+    }
+    if (phase == 2 && a in 0.5f..0.98f) {          // defeated: a soft puff
+        val k = seg(a, 0.5f, 0.98f)
+        stamp(art.poof, zx + 60f, GROUND_Y - 220f, 300f + 140f * k, 0.9f * (1f - k))
     }
 
     // the flower keeps shooting fireballs at the approaching zombie
     if (autoFire && shotT in 0.1f..0.55f) {
         val f = seg(shotT, 0.1f, 0.55f)
         val x0 = plantX + 250f
-        val sx = x0 + (zx - 90f - x0) * f
-        val sy = GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat())
-        for (k in 3 downTo 1) {
-            drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), (24f - k * 4f) * power, Offset(sx - k * 28f, sy + k * 3f))
-        }
-        drawCircle(Color(0xFFFF6D00), 30f * power, Offset(sx, sy))
-        drawCircle(Color(0xFFFFEB3B), 17f * power, Offset(sx, sy))
+        fireball(art.fire, x0 + (zx - 90f - x0) * f, GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat()), power)
     }
     if (autoFire && shotT in 0.55f..0.7f) {
         val fl = seg(shotT, 0.55f, 0.7f)
-        drawCircle(Color(0xFFFFEB3B).copy(alpha = 0.6f * (1f - fl)), 30f + 60f * fl, Offset(zx - 70f, GROUND_Y - 240f))
+        stamp(art.hit, zx - 70f, GROUND_Y - 240f, 100f + 100f * power * fl, 0.8f * (1f - fl))
     }
 
     // success: the big final fireball defeats the zombie where it stands
@@ -303,18 +343,10 @@ private fun DrawScope.drawThaiScene(
         if (a >= 0.12f && a <= 0.36f) {
             val f = seg(a, 0.12f, 0.36f)
             val x0 = plantX + 250f
-            val sx = x0 + (zx - 90f - x0) * f
-            val sy = GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat())
-            for (k in 3 downTo 1) {
-                drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), (24f - k * 4f) * power, Offset(sx - k * 28f, sy + k * 3f))
-            }
-            drawCircle(Color(0xFFFF6D00), 30f * power, Offset(sx, sy))
-            drawCircle(Color(0xFFFFEB3B), 17f * power, Offset(sx, sy))
+            fireball(art.fire, x0 + (zx - 90f - x0) * f, GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat()), power)
         }
         val flash = seg(a, 0.36f, 0.52f)
-        if (flash > 0f && flash < 1f) {
-            drawCircle(Color(0xFFFFEB3B).copy(alpha = 0.75f * (1f - flash)), 40f + 110f * flash, Offset(zx - 60f, GROUND_Y - 280f))
-        }
+        if (flash > 0f && flash < 1f) stamp(art.hit, zx - 60f, GROUND_Y - 280f, 220f + 260f * flash, 0.9f * (1f - flash))
     }
 
     // letter panel
