@@ -86,7 +86,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
 
     if (roundDone) {
         DesignBox {
-            Text("เก่งมาก! เขียน ก ข ค ง จ ครบแล้ว", color = InkColor, fontSize = 52.sp, fontWeight = FontWeight.Bold,
+            Text("เก่งมาก! เขียน ก–ฮ ครบแล้ว", color = InkColor, fontSize = 52.sp, fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center, modifier = Modifier.at(140, 190, 1000, 90))
             Text("พักสายตาสักครู่ แล้วค่อยเล่นใหม่นะ", color = InkColor, fontSize = 36.sp,
                 textAlign = TextAlign.Center, modifier = Modifier.at(240, 300, 800, 60))
