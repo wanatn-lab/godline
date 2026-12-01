@@ -82,8 +82,8 @@ private class ThaiArt(
 
 @Composable
 private fun rememberThaiArt(): ThaiArt {
-    fun img(id: Int) = ImageBitmap.imageResource(id)
-    fun still(id: Int, h: Float, mul: Float): ZKind { val i = img(id); return ZKind(listOf(i, i), i, i, null, null, h, mul) }
+    @Composable fun img(id: Int) = ImageBitmap.imageResource(id)
+    @Composable fun still(id: Int, h: Float, mul: Float): ZKind { val i = img(id); return ZKind(listOf(i, i), i, i, null, null, h, mul) }
     val boy = ZKind(
         listOf(img(R.drawable.thai_zombie_walk1), img(R.drawable.thai_zombie_walk2)),
         img(R.drawable.thai_zombie_eat), img(R.drawable.thai_zombie_hit),
