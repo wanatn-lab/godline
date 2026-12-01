@@ -58,33 +58,50 @@ import kotlin.math.min
 import kotlin.math.sin
 
 private const val GROUND_Y = 700f
-// Fail-soft pressure: seconds the zombie needs to walk to the flower (tune here). Strokes are kept when it eats.
+// Fail-soft pressure: the zombie's walking time is set per letter/zombie/wave (see baseSec in ThaiTrace). Strokes are kept when it eats.
 // A wave = this many letters; the last zombie of a wave carries a flag (like the flag zombie in Plants vs. Zombies).
 private const val WAVE_SIZE = 5
-private const val ZOMBIE_SECONDS = 90f
 private const val ZOMBIE_START = 1120f
 private const val ZOMBIE_STOP = 430f
 private val InkColor = Color(0xFF5A3A1E)
+/** One zombie type. [posed] = has its own walk/eat/hit art; otherwise one still image is animated by code. */
+private class ZKind(
+    val walk: List<ImageBitmap>, val eat: ImageBitmap, val hit: ImageBitmap,
+    val flagWalk: List<ImageBitmap>?, val flagHit: ImageBitmap?,
+    val h: Float,            // drawn height on the 1280x800 canvas
+    val timeMul: Float,      // >1 = slower zombie = more time to write
+) { val posed get() = flagWalk != null }
+
 /** All bitmaps used by the Thai scene (drafts from the design team, normalised by tools/prep_art.py). */
 private class ThaiArt(
-    val bg: ImageBitmap, val plant: ImageBitmap, val plantShoot: ImageBitmap, val plantCheer: ImageBitmap, val plantScared: ImageBitmap,
-    val zWalk: List<ImageBitmap>, val zEat: ImageBitmap, val zHit: ImageBitmap,
-    val zfWalk: List<ImageBitmap>, val zfHit: ImageBitmap,
+    val bgs: List<ImageBitmap>,   // garden (waves 1-3), orchard (4-6), twilight (7-9)
+    val plant: ImageBitmap, val plantShoot: ImageBitmap, val plantCheer: ImageBitmap, val plantScared: ImageBitmap,
+    val kinds: List<ZKind>,       // introduced one per wave, in this order
     val fire: ImageBitmap, val hit: ImageBitmap, val poof: ImageBitmap,
 )
 
 @Composable
-private fun rememberThaiArt(): ThaiArt = ThaiArt(
-    ImageBitmap.imageResource(R.drawable.thai_bg), ImageBitmap.imageResource(R.drawable.thai_plant),
-    ImageBitmap.imageResource(R.drawable.thai_plant_shoot), ImageBitmap.imageResource(R.drawable.thai_plant_cheer),
-    ImageBitmap.imageResource(R.drawable.thai_plant_scared),
-    listOf(ImageBitmap.imageResource(R.drawable.thai_zombie_walk1), ImageBitmap.imageResource(R.drawable.thai_zombie_walk2)),
-    ImageBitmap.imageResource(R.drawable.thai_zombie_eat), ImageBitmap.imageResource(R.drawable.thai_zombie_hit),
-    listOf(ImageBitmap.imageResource(R.drawable.thai_zflag_walk1), ImageBitmap.imageResource(R.drawable.thai_zflag_walk2)),
-    ImageBitmap.imageResource(R.drawable.thai_zflag_hit),
-    ImageBitmap.imageResource(R.drawable.thai_fx_fire), ImageBitmap.imageResource(R.drawable.thai_fx_hit),
-    ImageBitmap.imageResource(R.drawable.thai_fx_poof),
-)
+private fun rememberThaiArt(): ThaiArt {
+    fun img(id: Int) = ImageBitmap.imageResource(id)
+    fun still(id: Int, h: Float, mul: Float): ZKind { val i = img(id); return ZKind(listOf(i, i), i, i, null, null, h, mul) }
+    val boy = ZKind(
+        listOf(img(R.drawable.thai_zombie_walk1), img(R.drawable.thai_zombie_walk2)),
+        img(R.drawable.thai_zombie_eat), img(R.drawable.thai_zombie_hit),
+        listOf(img(R.drawable.thai_zflag_walk1), img(R.drawable.thai_zflag_walk2)), img(R.drawable.thai_zflag_hit), 500f, 1.0f)
+    return ThaiArt(
+        listOf(img(R.drawable.thai_bg), img(R.drawable.thai_bg_orchard), img(R.drawable.thai_bg_twilight)),
+        img(R.drawable.thai_plant), img(R.drawable.thai_plant_shoot), img(R.drawable.thai_plant_cheer), img(R.drawable.thai_plant_scared),
+        listOf(boy, still(R.drawable.thai_z_sprout, 430f, 0.9f), still(R.drawable.thai_z_courier, 520f, 0.85f),
+            still(R.drawable.thai_z_mummy, 500f, 1.1f), still(R.drawable.thai_z_franken, 500f, 1.1f), still(R.drawable.thai_z_brute, 560f, 1.3f)),
+        img(R.drawable.thai_fx_fire), img(R.drawable.thai_fx_hit), img(R.drawable.thai_fx_poof),
+    )
+}
+
+/** Which zombie comes for the letter: one new type per wave joins the mix; the flag zombie (last of a wave) is the newest type. */
+private fun pickKind(art: ThaiArt, waveIdx: Int, pos: Int, isFlag: Boolean): ZKind {
+    val pool = minOf(waveIdx + 1, art.kinds.size)
+    return if (isFlag) art.kinds[pool - 1] else art.kinds[pos % pool]
+}
 
 private val DoneColor = Color(0xFF2E7D32)
 
@@ -148,6 +165,18 @@ private fun ThaiTrace(
     letter: Letter, number: Int, total: Int, art: ThaiArt,
     speak: (String) -> Unit, onDone: () -> Unit,
 ) {
+    val waveIdx = (number - 1) / WAVE_SIZE
+    val pos = (number - 1) % WAVE_SIZE
+    val isFlag = pos == WAVE_SIZE - 1 || number == total
+    val kind = remember(number) { pickKind(art, waveIdx, pos, isFlag) }
+    val bg = art.bgs[(waveIdx / 3).coerceIn(0, art.bgs.size - 1)]
+    // seconds the zombie needs to arrive: longer letters, slower zombies and the first waves get more time;
+    // every time it eats the flower on this letter the next walk is 50% slower (help, not punishment)
+    val baseSec = remember(letter.id) {
+        val len = letter.strokes.sumOf { it.path.length.toDouble() }.toFloat()
+        (50f + len / 20f).coerceIn(70f, 150f) * kind.timeMul * when (waveIdx) { 0 -> 1.5f; 1 -> 1.25f; else -> 1f }
+    }
+    var eatenCount by remember { mutableIntStateOf(0) }
     var st by remember { mutableStateOf(LetterState.start(letter, TraceDifficulty.Easy)) }
     var phase by remember { mutableIntStateOf(0) }   // 0 writing, 1 reading the name aloud, 2 attack
     val attack = remember { Animatable(0f) }
@@ -166,7 +195,7 @@ private fun ThaiTrace(
                 last = now
                 // the zombie keeps walking toward the flower while the child writes
                 if (phase == 0 && !eating && !st.finished) {
-                    zombieX -= (ZOMBIE_START - ZOMBIE_STOP) / ZOMBIE_SECONDS * dt
+                    zombieX -= (ZOMBIE_START - ZOMBIE_STOP) / (baseSec * (1f + 0.5f * eatenCount)) * dt
                     if (zombieX <= ZOMBIE_STOP) { zombieX = ZOMBIE_STOP; eating = true }
                 }
                 frame++
@@ -180,6 +209,7 @@ private fun ThaiTrace(
         eat.snapTo(0f)
         eat.animateTo(1f, tween(2200, easing = LinearEasing))
         zombieX = ZOMBIE_START
+        eatenCount++
         eat.snapTo(0f)
         eating = false
     }
@@ -223,8 +253,8 @@ private fun ThaiTrace(
         ) {
             scale(density, Offset.Zero) {
                 frame // read so the canvas redraws every frame
-                drawThaiScene(st, phase, attack.value, clock, art, zombieX, if (eating) eat.value else 0f, eating,
-                    isFlag = number % WAVE_SIZE == 0 || number == total)
+                drawThaiScene(st, phase, attack.value, clock, art, kind, bg, zombieX, if (eating) eat.value else 0f, eating,
+                    isFlag = isFlag)
             }
         }
 
@@ -271,11 +301,11 @@ private fun DrawScope.fireball(img: ImageBitmap, sx: Float, sy: Float, power: Fl
 }
 
 private fun DrawScope.drawThaiScene(
-    st: LetterState, phase: Int, a: Float, clock: Float, art: ThaiArt,
+    st: LetterState, phase: Int, a: Float, clock: Float, art: ThaiArt, kind: ZKind, bg: ImageBitmap,
     zombieX: Float, eatP: Float, eating: Boolean, isFlag: Boolean,
 ) {
     val letter = st.letter
-    drawImage(art.bg, srcOffset = IntOffset.Zero, srcSize = IntSize(art.bg.width, art.bg.height),
+    drawImage(bg, srcOffset = IntOffset.Zero, srcSize = IntSize(bg.width, bg.height),
         dstOffset = IntOffset.Zero, dstSize = IntSize(1280, 800), filterQuality = FilterQuality.Medium)
 
     // the more strokes are written, the bigger the plant's fire
@@ -310,17 +340,28 @@ private fun DrawScope.drawThaiScene(
     val knocked = phase == 2 && a >= 0.36f
     val walking = phase == 0 && !eating
     val frame = if (walking) ((clock * 4f).toInt() % 2) else 0
+    val flagArt = isFlag && kind.flagWalk != null            // only the first zombie type has hand-drawn flag poses
     val zImg = when {
-        knocked -> if (isFlag) art.zfHit else art.zHit
-        eating && !isFlag -> art.zEat
-        isFlag -> art.zfWalk[frame]
-        else -> art.zWalk[frame]
+        knocked -> if (flagArt) kind.flagHit!! else kind.hit
+        eating -> if (flagArt) kind.flagWalk!![0] else kind.eat
+        flagArt -> kind.flagWalk!![frame]
+        else -> kind.walk[frame]
     }
     val zAlpha = if (phase == 2) 1f - seg(a, 0.6f, 0.95f) else 1f
-    val zAngle = if (phase == 2) 20f * hit else 0f
-    val zHop = if (walking) 5f * abs(sin(clock * 4f)) else 0f
+    // still images are animated by code: sway while walking, tip over when hit
+    val sway = if (!kind.posed && walking) 5f * sin(clock * 6f) else 0f
+    val zAngle = if (phase == 2) (if (kind.posed) 20f else 60f) * hit else sway
+    val zHop = if (walking) (if (kind.posed) 5f else 9f) * abs(sin(clock * 4f)) else 0f
     rotate(zAngle, Offset(zx, GROUND_Y)) {
-        blit(zImg, zx + 60f * hit, GROUND_Y - zHop, 500f, zAlpha.coerceIn(0f, 1f))
+        blit(zImg, zx + 60f * hit, GROUND_Y - zHop, kind.h, zAlpha.coerceIn(0f, 1f))
+        if (isFlag && !flagArt) {     // no flag art for this type: a plain pole and flag
+            val k = kind.h / 500f
+            val fx = zx + 110f * k + 60f * hit
+            val fy = GROUND_Y - zHop
+            drawRect(Color(0xFF6D4C41), Offset(fx, fy - 560f * k), Size(8f, 300f * k))
+            drawPath(Path().apply { moveTo(fx + 8f, fy - 560f * k); lineTo(fx + 100f, fy - 530f * k); lineTo(fx + 8f, fy - 495f * k); close() },
+                Color(0xFFE53935).copy(alpha = zAlpha.coerceIn(0f, 1f)))
+        }
     }
     if (phase == 2 && a in 0.5f..0.98f) {          // defeated: a soft puff
         val k = seg(a, 0.5f, 0.98f)
