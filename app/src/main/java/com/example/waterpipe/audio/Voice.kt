@@ -10,22 +10,29 @@ import java.util.Locale
  */
 class Voice(context: Context) {
     @Volatile var enabled: Boolean = true
-    @Volatile private var thReady = false
+    @Volatile private var inited = false
+    @Volatile var thReady = false
+        private set
     @Volatile private var enReady = false
     private val thai = Locale("th", "TH")
     private var tts: TextToSpeech? = try {
-        TextToSpeech(context.applicationContext) { status ->
-            val engine = tts
-            if (status == TextToSpeech.SUCCESS && engine != null) {
-                thReady = engine.isLanguageAvailable(thai) >= TextToSpeech.LANG_AVAILABLE
-                enReady = engine.isLanguageAvailable(Locale.US) >= TextToSpeech.LANG_AVAILABLE
-            }
-        }
+        TextToSpeech(context.applicationContext) { status -> inited = status == TextToSpeech.SUCCESS; refresh() }
     } catch (_: Throwable) {
         null
     }
 
+    /** Re-check which languages the device engine supports (voice data may be installed later). */
+    fun refresh() {
+        val engine = tts ?: return
+        if (!inited) return
+        try {
+            thReady = engine.isLanguageAvailable(thai) >= TextToSpeech.LANG_AVAILABLE
+            enReady = engine.isLanguageAvailable(Locale.US) >= TextToSpeech.LANG_AVAILABLE
+        } catch (_: Throwable) { }
+    }
+
     fun speak(text: String) {
+        if (!thReady) refresh()
         if (!enabled || !thReady) return
         try {
             tts?.setLanguage(thai)

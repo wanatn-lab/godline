@@ -5,6 +5,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -67,7 +68,23 @@ fun AppNav(vm: AppViewModel) {
                     vm.music.setEnabled(p.music); vm.sfx.enabled = p.sfx; vm.voice.enabled = p.voice
                 }
             }
-            com.example.waterpipe.ui.screens.ThaiGameScreen(speak = { vm.voice.speak(it) })
+            val ctx = androidx.compose.ui.platform.LocalContext.current
+            var thaiOk by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(true) }
+            androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+                vm.voice.refresh(); thaiOk = vm.voice.thReady
+                onPauseOrDispose { }
+            }
+            androidx.compose.foundation.layout.Box {
+                com.example.waterpipe.ui.screens.ThaiGameScreen(speak = { vm.voice.speak(it) })
+                if (!thaiOk) DesignBox {
+                    Text("เครื่องนี้ยังไม่มีเสียงอ่านภาษาไทย", color = C.TextBrown, fontSize = 26.sp,
+                        modifier = Modifier.at(40, 20, 640, 40))
+                    ChunkyButton("ติดตั้งเสียงไทย", {
+                        try { ctx.startActivity(android.content.Intent("com.android.settings.TTS_SETTINGS").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                        catch (_: Throwable) { try { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Throwable) { } }
+                    }, 260f, 70f, Tone.Primary, Modifier.at(40, 64, 260, 70), fontSize = 28)
+                }
+            }
         }
         composable("home") {
             DesignBox {
