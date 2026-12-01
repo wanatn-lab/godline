@@ -59,6 +59,8 @@ import kotlin.math.sin
 
 private const val GROUND_Y = 700f
 // Fail-soft pressure: seconds the zombie needs to walk to the flower (tune here). Strokes are kept when it eats.
+// A wave = this many letters; the last zombie of a wave carries a flag (like the flag zombie in Plants vs. Zombies).
+private const val WAVE_SIZE = 5
 private const val ZOMBIE_SECONDS = 90f
 private const val ZOMBIE_START = 1120f
 private const val ZOMBIE_STOP = 430f
@@ -80,6 +82,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
     val letters = ThaiLetters.all
     var index by remember { mutableIntStateOf(prefs.getInt("index", 0).coerceIn(0, letters.size - 1)) }
     var roundDone by remember { mutableStateOf(false) }
+    var waveDone by remember { mutableStateOf(false) }
     val plant = ImageBitmap.imageResource(R.drawable.thai_plant)
     val plantShoot = ImageBitmap.imageResource(R.drawable.thai_plant_shoot)
     val zombie = ImageBitmap.imageResource(R.drawable.thai_zombie)
@@ -96,6 +99,14 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
                 roundDone = false
             }, 400f, 132f, Tone.Primary, Modifier.at(440, 420, 400, 140), fontSize = 48)
         }
+    } else if (waveDone) {
+        DesignBox {
+            Text("จบระลอกที่ ${index / WAVE_SIZE} แล้ว เก่งมาก!", color = InkColor, fontSize = 52.sp, fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center, modifier = Modifier.at(140, 190, 1000, 90))
+            Text("พักสายตาได้นะ พร้อมแล้วค่อยไปต่อ", color = InkColor, fontSize = 36.sp,
+                textAlign = TextAlign.Center, modifier = Modifier.at(240, 300, 800, 60))
+            ChunkyButton("ระลอกต่อไป", { waveDone = false }, 400f, 132f, Tone.Primary, Modifier.at(440, 420, 400, 140), fontSize = 48)
+        }
     } else {
         key(index) {
             ThaiTrace(letters[index], index + 1, letters.size, plant, plantShoot, zombie, speak) {
@@ -106,6 +117,7 @@ fun ThaiGameScreen(speak: (String) -> Unit) {
                 } else {
                     prefs.edit().putInt("index", next).apply()
                     index = next
+                    if (next % WAVE_SIZE == 0) waveDone = true
                 }
             }
         }
@@ -192,12 +204,13 @@ private fun ThaiTrace(
         ) {
             scale(density, Offset.Zero) {
                 frame // read so the canvas redraws every frame
-                drawThaiScene(st, phase, attack.value, clock, plant, plantShoot, zombie, zombieX, if (eating) eat.value else 0f, eating)
+                drawThaiScene(st, phase, attack.value, clock, plant, plantShoot, zombie, zombieX, if (eating) eat.value else 0f, eating,
+                    isFlag = number % WAVE_SIZE == 0 || number == total)
             }
         }
 
-        Text("$number / $total", color = InkColor, fontSize = 32.sp, fontWeight = FontWeight.Bold,
-            modifier = Modifier.at(48, 40, 200, 50))
+        Text("ระลอก ${(number - 1) / WAVE_SIZE + 1} · $number/$total", color = InkColor, fontSize = 32.sp, fontWeight = FontWeight.Bold,
+            modifier = Modifier.at(48, 40, 420, 50))
         Text(letter.label, color = InkColor, fontSize = 64.sp, fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center, modifier = Modifier.at(540, 40, 200, 100))
         if (eating) {
@@ -223,13 +236,15 @@ private fun DrawScope.blit(img: ImageBitmap, centerX: Float, bottomY: Float, h: 
 
 private fun DrawScope.drawThaiScene(
     st: LetterState, phase: Int, a: Float, clock: Float, plant: ImageBitmap, plantShoot: ImageBitmap, zombie: ImageBitmap,
-    zombieX: Float, eatP: Float, eating: Boolean,
+    zombieX: Float, eatP: Float, eating: Boolean, isFlag: Boolean,
 ) {
     val letter = st.letter
     // ground
     drawRect(Color(0x33000000), Offset(0f, GROUND_Y), Size(1280f, 6f))
 
     // plant (left): bobs gently; cheers while its name is read; leans forward when it shoots
+    // the more strokes are written, the bigger the plant's fire
+    val power = 0.6f + 0.9f * (if (phase >= 1) 1f else st.fraction.coerceIn(0f, 1f))
     val period = 1.6f
     val shotT = (clock % period) / period                 // 0..1 inside the current continuous shot
     val autoFire = phase <= 1 && !eating
@@ -257,6 +272,13 @@ private fun DrawScope.drawThaiScene(
     val zHop = if (phase <= 1 && !eating) 5f * abs(sin(clock * 4f)) else 0f
     rotate(zAngle, Offset(zx, GROUND_Y)) {
         blit(zombie, zx + 80f * hit, GROUND_Y - zHop, 500f, zAlpha.coerceIn(0f, 1f))
+        if (isFlag) {     // flag zombie: a plain pole and flag, no extra art needed
+            val fx = zx + 110f + 80f * hit
+            val fy = GROUND_Y - zHop
+            drawRect(Color(0xFF6D4C41), Offset(fx, fy - 560f), Size(8f, 300f))
+            drawPath(Path().apply { moveTo(fx + 8f, fy - 560f); lineTo(fx + 100f, fy - 530f); lineTo(fx + 8f, fy - 495f); close() },
+                Color(0xFFE53935).copy(alpha = zAlpha.coerceIn(0f, 1f)))
+        }
     }
 
     // the flower keeps shooting fireballs at the approaching zombie
@@ -266,10 +288,10 @@ private fun DrawScope.drawThaiScene(
         val sx = x0 + (zx - 90f - x0) * f
         val sy = GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat())
         for (k in 3 downTo 1) {
-            drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), 24f - k * 4f, Offset(sx - k * 28f, sy + k * 3f))
+            drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), (24f - k * 4f) * power, Offset(sx - k * 28f, sy + k * 3f))
         }
-        drawCircle(Color(0xFFFF6D00), 30f, Offset(sx, sy))
-        drawCircle(Color(0xFFFFEB3B), 17f, Offset(sx, sy))
+        drawCircle(Color(0xFFFF6D00), 30f * power, Offset(sx, sy))
+        drawCircle(Color(0xFFFFEB3B), 17f * power, Offset(sx, sy))
     }
     if (autoFire && shotT in 0.55f..0.7f) {
         val fl = seg(shotT, 0.55f, 0.7f)
@@ -284,10 +306,10 @@ private fun DrawScope.drawThaiScene(
             val sx = x0 + (zx - 90f - x0) * f
             val sy = GROUND_Y - 240f - 30f * sin(f * Math.PI.toFloat())
             for (k in 3 downTo 1) {
-                drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), 24f - k * 4f, Offset(sx - k * 28f, sy + k * 3f))
+                drawCircle(Color(0xFFFF8A00).copy(alpha = 0.18f * (4 - k)), (24f - k * 4f) * power, Offset(sx - k * 28f, sy + k * 3f))
             }
-            drawCircle(Color(0xFFFF6D00), 30f, Offset(sx, sy))
-            drawCircle(Color(0xFFFFEB3B), 17f, Offset(sx, sy))
+            drawCircle(Color(0xFFFF6D00), 30f * power, Offset(sx, sy))
+            drawCircle(Color(0xFFFFEB3B), 17f * power, Offset(sx, sy))
         }
         val flash = seg(a, 0.36f, 0.52f)
         if (flash > 0f && flash < 1f) {
