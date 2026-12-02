@@ -7,9 +7,9 @@ def O(cx,cy,r):
     for i in range(n+1):
         t=2*math.pi*i/n  # from top, anticlockwise (top -> left -> bottom -> right)
         pts.append((cx-r*math.sin(t), cy-r*K*math.cos(t)))
-    return ('o',pts)
+    return ('o',pts,(cx,cy,r))
 def P(s):
-    return ('c',[tuple(map(float,p.split(','))) for p in s.split()])
+    return ('c',[tuple(map(float,p.split(','))) for p in s.split()],None)
 def cr(pts,sub=6):
     if len(pts)<3:return pts
     q=[pts[0]]+pts+[pts[-1]];out=[pts[0]]
@@ -20,11 +20,24 @@ def cr(pts,sub=6):
             f=lambda a,b,c,d:0.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t**3)
             out.append((f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])))
     return out
+def merge(items):
+    """head loop + the body stroke that leaves it become ONE stroke: round the head, then straight on into the body."""
+    items=list(items)
+    if len(items)>1 and items[0][0]=='o' and items[1][0]=='c':
+        cx,cy,r=items[0][2]; b=items[1][1][0]
+        if math.hypot(b[0]-cx,(b[1]-cy)/K)<=2.3*r:
+            best=min(range(0,361),key=lambda d:math.hypot(cx-r*math.sin(math.radians(d))-b[0],cy-r*K*math.cos(math.radians(d))-b[1]))
+            ex=[(cx-r*math.sin(math.radians(d)),cy-r*K*math.cos(math.radians(d))) for d in range(0,best+1,15)]
+            loop=items[0][1]+ex[1:]
+            return [('m',loop,cr(items[1][1]))]+items[2:]
+    return items
 def build(items):
-    res=[]
-    for kind,pts in items:
-        res.append(pts if kind=='o' else cr(pts))
-    return [[[round(x/100 if kind=='c' else x/100,4),round(y/100,4)] for x,y in s] for s,(kind,_) in zip(res,items)]
+    out=[]
+    for it in merge(items):
+        if it[0]=='o': out.append(it[1])
+        elif it[0]=='m': out.append(it[1]+it[2])
+        else: out.append(cr(it[1]))
+    return [[[round(x/100,4),round(y/100,4)] for x,y in s] for s in out]
 L={}
 def A(ch,*items): L[ch]=items
 H=lambda x,y,r=7:O(x,y,r)
