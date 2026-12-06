@@ -52,7 +52,18 @@ enum class MonsterKind(
     Violet(R.drawable.monster_violet, 716f / 720f, 190f, false, 0.90f, 0.195f, Color(0xFFD65CFF), SfxKind.Thunder),
     Abyss(R.drawable.monster_abyss, 700f / 720f, 185f, false, 0.93f, 0.115f, Color(0xFF2FE6C8), SfxKind.Tide),
     Lava(R.drawable.monster_lava, 712f / 720f, 190f, false, 0.90f, 0.12f, Color(0xFFFF7A1A), SfxKind.Meteor),
+    Tidal(R.drawable.monster_tidal, 1.5f, 190f, false, 0.88f, 0.16f, Color(0xFF2FE6C8), SfxKind.Tide),
+    Crystal(R.drawable.monster_crystal, 1.5f, 190f, false, 0.88f, 0.16f, Color(0xFFD65CFF), SfxKind.Thunder),
 }
+
+/** Preserve the pre-existing word-round reward pool when adding round characters. */
+val legacyRewardPool: List<MonsterKind> = MonsterKind.entries.filterNot {
+    it == MonsterKind.Tidal || it == MonsterKind.Crystal
+}
+
+/** Select one lead for a new handwriting round. */
+fun chooseRoundMonster(random: kotlin.random.Random = kotlin.random.Random.Default): MonsterKind =
+    MonsterKind.entries.random(random)
 
 /** The loaded pictures, filled in by [ProvideSprites]. */
 object Sprites {
@@ -129,13 +140,15 @@ val MonsterKind.thaiName: String get() = when (this) {
     MonsterKind.Violet -> "ม่วงสายฟ้า"
     MonsterKind.Abyss -> "มังกรเหวลึก"
     MonsterKind.Lava -> "ลาวาเดือด"
+    MonsterKind.Tidal -> "ไคจูทะเล"
+    MonsterKind.Crystal -> "ไคจูคริสตัล"
 }
 
 /** How likely a form is in the mystery fruit draw: bigger = more common. */
 val MonsterKind.rarityWeight: Int get() = when (this) {
     MonsterKind.Main, MonsterKind.Stone, MonsterKind.Gorilla -> 3
     MonsterKind.Bird, MonsterKind.Emerald, MonsterKind.Violet, MonsterKind.Lava -> 2
-    MonsterKind.Dragon, MonsterKind.Abyss -> 1
+    MonsterKind.Dragon, MonsterKind.Abyss, MonsterKind.Tidal, MonsterKind.Crystal -> 1
 }
 
 /** A flat single-colour shape of [kind] (for the "who is it?" reveal), feet at [feet], [h] tall. */

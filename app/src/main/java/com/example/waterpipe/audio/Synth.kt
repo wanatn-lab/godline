@@ -113,6 +113,7 @@ object Synth {
         SfxKind.Place -> normalise(sweep(520.0, 780.0, 0.12, 30.0), 0.55)
         SfxKind.Tick -> normalise(sweep(1300.0, 1300.0, 0.035, 90.0), 0.4)
         SfxKind.Footstep -> normalise(sweep(115.0, 55.0, 0.16, 24.0), 0.55)
+        SfxKind.RailCart -> normalise(concat(sweep(460.0, 260.0, 0.07, 35.0), sweep(390.0, 220.0, 0.09, 30.0)), 0.35)
         SfxKind.Invalid -> normalise(concat(sweep(330.0, 330.0, 0.09, 14.0), sweep(262.0, 262.0, 0.13, 12.0)), 0.4)
         SfxKind.Water -> normalise(sweep(300.0, 700.0, 0.3, 8.0), 0.45)
         SfxKind.Bloom -> normalise(chime(intArrayOf(72, 76, 79, 84, 88), 0.09), 0.6)

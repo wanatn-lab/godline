@@ -30,14 +30,21 @@ class Sfx {
         }
     }
 
-    fun play(kind: SfxKind) {
+    @Synchronized
+    fun play(kind: SfxKind, volume: Float = 1f) {
         if (!enabled) return
         try {
             val t = trackFor(kind) ?: return
             t.stop()
             t.reloadStaticData()
+            t.setVolume(volume.coerceIn(0f, 1f))
             t.play()
         } catch (_: Throwable) { }
+    }
+
+    @Synchronized
+    fun stopAll() {
+        tracks.values.forEach { try { it?.stop() } catch (_: Throwable) { } }
     }
 
     @Synchronized

@@ -47,6 +47,8 @@ private fun helperPose(kind: MonsterKind, arriving: Boolean, p: Float, t: Float)
         MonsterKind.Violet -> MonsterPose(angle = 2f * sin(t * 9f), lift = -14f + 5f * sin(t * 6f))
         MonsterKind.Abyss -> MonsterPose(angle = if (p < 0.25f) -7f else 3f + 3f * sin(t * 5f), lift = -3f * abs(sin(t * 9f)), scaleX = 1f + 0.03f * sin(t * 4f))
         MonsterKind.Lava -> MonsterPose(scaleY = 1f + 0.05f * sin(t * 6f), angle = 2f * sin(t * 14f))
+        MonsterKind.Tidal -> MonsterPose(angle = 3f * sin(t * 3f))
+        MonsterKind.Crystal -> MonsterPose(angle = 2f * sin(t * 5f))
         MonsterKind.Main -> MonsterPose()
     }
 }

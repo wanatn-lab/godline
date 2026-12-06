@@ -53,4 +53,10 @@ class SynthTest {
     @Test fun synthesisIsDeterministic() {
         assertArrayEquals(Synth.sfx(SfxKind.Fire), Synth.sfx(SfxKind.Fire))
     }
+
+    @Test fun cartSoundIsShortAndQuieterThanFootstep() {
+        val cart = Synth.sfx(SfxKind.RailCart)
+        assertTrue(cart.size < Synth.RATE / 4)
+        assertTrue(cart.maxOf { abs(it.toInt()) } < Synth.sfx(SfxKind.Footstep).maxOf { abs(it.toInt()) })
+    }
 }

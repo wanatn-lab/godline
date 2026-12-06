@@ -25,6 +25,34 @@ fun DrawScope.drawAttack(kind: MonsterKind, from: Offset, to: Offset, p: Float, 
     if (p <= 0f || p >= 1f) return
     val env = minOf(seg01(p, 0f, 0.08f), 1f - seg01(p, 0.88f, 1f))
     when (kind) {
+        MonsterKind.Tidal -> {
+            // A chain of soft, expanding water rings.
+            for (i in 0..4) {
+                val t = seg01(p, 0.05f + i * 0.11f, 0.50f + i * 0.11f)
+                if (t <= 0f || t >= 1f) continue
+                val pos = lerpO(from, to, t) + Offset(0f, sin(t * PI.toFloat()) * (i - 2) * 10f)
+                drawCircle(Color(0xFF67D9DD).copy(alpha = 0.7f * env), 14f + 20f * t, pos, style = Stroke(7f))
+                drawCircle(Color(0xFFDBFFFF).copy(alpha = 0.8f * env), 5f, pos)
+            }
+        }
+        MonsterKind.Crystal -> {
+            // Three violet crystals fly in gentle arcs toward the target.
+            for (i in 0..2) {
+                val t = seg01(p, 0.05f + i * 0.17f, 0.55f + i * 0.17f)
+                if (t <= 0f || t >= 1f) continue
+                val pos = lerpO(from, to, t) + Offset(0f, -65f * 4f * t * (1f - t))
+                val r = 16f + i * 3f
+                val gem = Path().apply {
+                    moveTo(pos.x, pos.y - r * 1.3f)
+                    lineTo(pos.x + r, pos.y)
+                    lineTo(pos.x, pos.y + r * 1.3f)
+                    lineTo(pos.x - r, pos.y)
+                    close()
+                }
+                drawPath(gem, Color(0xFFAF78D8).copy(alpha = env))
+                drawPath(gem, Color(0xFFFFE6FF).copy(alpha = env), style = Stroke(3f))
+            }
+        }
         MonsterKind.Main -> drawFireBreath(from, to, seg01(p, 0f, 0.3f), env, time)
         MonsterKind.Dragon -> for (j in 0..2) {
             val t = seg01(p, 0.05f + 0.22f * j, 0.05f + 0.22f * j + 0.4f)
