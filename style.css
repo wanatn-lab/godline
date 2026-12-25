@@ -104,3 +104,52 @@ button:not(:disabled):hover { box-shadow: 0 0 0 2px #b9854c40; }
   .bar button { padding-inline: 8px; font-size: .83rem; }
   .board { border-radius: 14px; }
 }
+
+/* Keep both the writing surface and the game scene inside the available play area. */
+#loadError:not(:empty) { margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: #ffe7bd; }
+.playing .masthead { display: none; }
+.playing main {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 280px;
+  padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+#game {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 6px;
+}
+.bar { margin: 0; }
+.board {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.board canvas { width: 100%; height: 100%; object-fit: contain; }
+.board #scene { display: none; touch-action: auto; background: #31283a; }
+.guidance p { margin: 1px 3px; }
+#message:empty, #message:not(:empty) + .help { display: none; }
+#message:not(:empty) { padding: 3px 8px; font-size: .85rem; }
+#overlay { z-index: 1; }
+
+@media (orientation: portrait) {
+  .board { grid-template-rows: minmax(0, 1fr) clamp(105px, 29%, 350px); }
+  .board #scene { display: block; border-top: 1px solid #ae9168; }
+  #game[data-mode="abc"] .board #scene {
+    background: linear-gradient(#87d6ff, #ddf5ff 83%, #7cc65e 84%, #489f38);
+  }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .bar { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+  .bar span { grid-area: 1 / 1 / 2 / -1; }
+  .bar #reset { grid-column: auto; justify-self: stretch; }
+  .bar button { padding: 5px 4px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #message:empty + .help { display: none; }
+  .bar button { padding-block: 4px; }
+}
