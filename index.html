@@ -1,4 +1,57 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>God Line — เว็บทดลอง</title><link rel="stylesheet" href="style.css?v=2"></head><body>
-<main><header><strong>God Line</strong><span>เว็บทดลอง · บันทึกในเบราว์เซอร์เครื่องนี้</span></header><div id="message" role="status"></div><section id="menu"><h1>เลือกหมวดฝึกเขียน</h1><div class="choices"><button data-mode="abc">ฝึกเขียน ABC <small>A–Z และ a–z</small></button><button data-mode="rail">รถรางตัวเลข <small>1–10 หรือ 11–20</small></button><button data-mode="battle">ประลองไคจู <small>เขียน A–Z สู้กัน</small></button></div><p>ความคืบหน้าอยู่ในเบราว์เซอร์ของเครื่องนี้</p></section>
-<section id="game" hidden><div class="bar"><button id="home">← เมนู</button><span id="title"></span><button id="hint">ดูจุดเริ่ม</button><button id="reset">เริ่มตัวนี้ใหม่</button></div><div class="board"><canvas id="canvas" width="1280" height="800" aria-label="พื้นที่ฝึกเขียน ลากตามเส้นที่ปรากฏ"></canvas><div id="overlay" hidden><div class="dialog"><h2 id="overlayTitle"></h2><p id="overlayText"></p><button id="continue">ไปต่อ</button></div></div></div><p class="help">ลากตามเส้นสีจาง เริ่มที่จุดสีส้ม ยกนิ้วแล้วลากต่อได้</p></section>
-<footer>รุ่นทดลอง: เสียงและรายละเอียดเกมบางส่วนยังอยู่ระหว่างพัฒนา</footer></main><script type="module" src="app.mjs?v=3"></script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff6dd">
+  <title>God Line — เกมฝึกเขียน</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <strong>God <span>Line</span></strong>
+      <span class="masthead-note">เกมฝึกเขียน</span>
+    </header>
+    <div id="message" role="status"></div>
+    <section id="menu">
+      <h1>เลือกเกมฝึกเขียน</h1>
+      <div class="choices">
+        <button type="button" class="mode-card" data-mode="abc">
+          <span class="card-art"><span class="card-letter" aria-hidden="true">A</span><img src="assets/battle_main_idle.webp" alt=""></span>
+          <span class="card-copy"><strong>ไคจูถล่มตึก</strong><small>ฝึกเขียน A–Z และ a–z</small></span>
+        </button>
+        <button type="button" class="mode-card" data-mode="rail">
+          <span class="card-art"><img src="assets/rail_cart_child.png" alt=""></span>
+          <span class="card-copy"><strong>รถรางตัวเลข</strong><small>ฝึกเขียน 1–10 หรือ 11–20</small></span>
+        </button>
+        <button type="button" class="mode-card" data-mode="battle">
+          <span class="card-art"><img src="assets/battle_main_idle.webp" alt=""><img src="assets/battle_crystal_idle.webp" alt=""></span>
+          <span class="card-copy"><strong>ประลองไคจู</strong><small>ฝึกเขียน A–Z และ a–z</small></span>
+        </button>
+      </div>
+      <p class="local-note">ความคืบหน้าบันทึกในเบราว์เซอร์เครื่องนี้</p>
+    </section>
+    <section id="game" hidden>
+      <div class="bar">
+        <button id="home" type="button">← เมนู</button>
+        <span id="title"></span>
+        <button id="hint" type="button">ดูจุดเริ่ม</button>
+        <button id="reset" type="button">เริ่มตัวนี้ใหม่</button>
+      </div>
+      <div class="board">
+        <canvas id="canvas" width="1280" height="800" aria-label="พื้นที่ฝึกเขียน ลากตามเส้นที่ปรากฏ"></canvas>
+        <div id="overlay" hidden>
+          <div class="dialog">
+            <h2 id="overlayTitle"></h2>
+            <p id="overlayText"></p>
+            <button id="continue" type="button">ไปต่อ</button>
+          </div>
+        </div>
+      </div>
+      <p class="help">เริ่มที่จุดสีส้มแล้วลากตามเส้น ยกนิ้วแล้วลากต่อได้</p>
+    </section>
+  </main>
+  <script type="module" src="app.mjs?v=4"></script>
+</body>
+</html>
