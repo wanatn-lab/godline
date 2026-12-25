@@ -1,6 +1,6 @@
 const directions=[[-1,0],[0,1],[1,0],[0,-1]];
 export function openings(piece){const base={STRAIGHT:[3,1],CURVE:[0,1],TEE:[3,1,2]}[piece.type]||[];return base.map(d=>(d+piece.rot)%4)}
-export function pathFor(level,grid){
+function singlePath(level,grid){
  const key=(r,c)=>`${r},${c}`, start=key(level.tapRow,0), end=key(level.plantRow,level.cols-1);
  if(!grid.get(start)||!openings(grid.get(start)).includes(3))return null;
  const queue=[[level.tapRow,0]], seen=new Map([[start,null]]);
@@ -11,3 +11,5 @@ export function pathFor(level,grid){
  }
  return null;
 }
+
+export function pathFor(level,grid){const first=singlePath(level,grid);if(!first)return null;if(Number.isInteger(level.plantRow2)&&level.plantRow2>=0){const second=singlePath({...level,plantRow:level.plantRow2},grid);return second?[...new Set([...first,...second])]:null}return first}

@@ -967,12 +967,12 @@
   },
   {
     "id": 16,
-    "group": "F",
-    "rows": 3,
-    "cols": 4,
+    "group": "G",
+    "rows": 4,
+    "cols": 5,
     "tapRow": 0,
     "plantRow": 2,
-    "rotatable": false,
+    "rotatable": true,
     "fixed": [
       {
         "r": 0,
@@ -988,16 +988,33 @@
       },
       {
         "r": 2,
-        "c": 3,
+        "c": 4,
         "type": "STRAIGHT",
         "rot": 0
       }
     ],
-    "rocks": [],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 3
+      },
+      {
+        "r": 0,
+        "c": 2
+      }
+    ],
     "tray": [
       {
         "type": "CURVE",
-        "rot": 2
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
       },
       {
         "type": "STRAIGHT",
@@ -1005,7 +1022,7 @@
       },
       {
         "type": "CURVE",
-        "rot": 0
+        "rot": 1
       }
     ],
     "solution": [
@@ -1025,76 +1042,131 @@
         "r": 2,
         "c": 1,
         "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
         "rot": 0
       }
     ]
   },
   {
     "id": 17,
-    "group": "F",
-    "rows": 3,
-    "cols": 4,
-    "tapRow": 1,
-    "plantRow": 2,
-    "rotatable": false,
+    "group": "G",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 3,
+    "plantRow": 0,
+    "rotatable": true,
     "fixed": [
       {
-        "r": 1,
+        "r": 3,
         "c": 0,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
-        "r": 2,
-        "c": 2,
-        "type": "CURVE",
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
         "rot": 0
       },
       {
-        "r": 2,
-        "c": 3,
+        "r": 0,
+        "c": 5,
         "type": "STRAIGHT",
         "rot": 0
       }
     ],
-    "rocks": [],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 2
+      },
+      {
+        "r": 2,
+        "c": 3
+      }
+    ],
     "tray": [
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 2
+      },
       {
         "type": "STRAIGHT",
         "rot": 0
       },
       {
         "type": "CURVE",
-        "rot": 2
+        "rot": 0
       },
       {
         "type": "STRAIGHT",
         "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
       }
     ],
     "solution": [
       {
+        "r": 3,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 3
+      },
+      {
         "r": 1,
         "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 2,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
-        "r": 1,
-        "c": 2,
-        "type": "CURVE",
-        "rot": 2
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
       }
     ]
   },
   {
     "id": 18,
-    "group": "F",
+    "group": "H",
     "rows": 4,
     "cols": 5,
     "tapRow": 0,
     "plantRow": 2,
-    "rotatable": false,
+    "rotatable": true,
     "fixed": [
       {
         "r": 0,
@@ -1111,18 +1183,30 @@
     ],
     "rocks": [
       {
+        "r": 1,
+        "c": 3
+      },
+      {
+        "r": 0,
+        "c": 2
+      },
+      {
         "r": 0,
         "c": 3
       }
     ],
     "tray": [
       {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
         "type": "STRAIGHT",
         "rot": 0
       },
       {
         "type": "CURVE",
-        "rot": 2
+        "rot": 1
       },
       {
         "type": "STRAIGHT",
@@ -1130,7 +1214,7 @@
       },
       {
         "type": "CURVE",
-        "rot": 0
+        "rot": 1
       },
       {
         "type": "STRAIGHT",
@@ -1141,30 +1225,30 @@
       {
         "r": 0,
         "c": 1,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 0,
-        "c": 2,
         "type": "CURVE",
         "rot": 2
       },
       {
         "r": 1,
-        "c": 2,
+        "c": 1,
         "type": "STRAIGHT",
         "rot": 1
       },
       {
         "r": 2,
-        "c": 2,
+        "c": 1,
         "type": "CURVE",
         "rot": 0
       },
       {
         "r": 2,
         "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
         "type": "STRAIGHT",
         "rot": 0
       }
@@ -1172,23 +1256,23 @@
   },
   {
     "id": 19,
-    "group": "F",
-    "rows": 3,
-    "cols": 4,
-    "tapRow": 1,
-    "plantRow": 1,
-    "rotatable": false,
+    "group": "H",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 3,
+    "plantRow": 0,
+    "rotatable": true,
     "fixed": [
       {
-        "r": 1,
+        "r": 3,
         "c": 0,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
-        "r": 1,
-        "c": 3,
-        "type": "CURVE",
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
         "rot": 0
       }
     ],
@@ -1196,16 +1280,20 @@
       {
         "r": 1,
         "c": 2
+      },
+      {
+        "r": 2,
+        "c": 3
       }
     ],
     "tray": [
       {
         "type": "CURVE",
-        "rot": 3
+        "rot": 2
       },
       {
-        "type": "CURVE",
-        "rot": 1
+        "type": "TEE",
+        "rot": 2
       },
       {
         "type": "STRAIGHT",
@@ -1213,15 +1301,43 @@
       },
       {
         "type": "CURVE",
-        "rot": 2
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
       }
     ],
     "solution": [
       {
-        "r": 1,
+        "r": 3,
         "c": 1,
         "type": "CURVE",
         "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
       },
       {
         "r": 0,
@@ -1238,28 +1354,34 @@
       {
         "r": 0,
         "c": 3,
-        "type": "CURVE",
-        "rot": 2
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
       }
     ]
   },
   {
     "id": 20,
-    "group": "F",
-    "rows": 3,
+    "group": "H",
+    "rows": 4,
     "cols": 5,
-    "tapRow": 1,
-    "plantRow": 1,
+    "tapRow": 0,
+    "plantRow": 2,
     "rotatable": false,
     "fixed": [
       {
-        "r": 1,
+        "r": 0,
         "c": 0,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
-        "r": 1,
+        "r": 2,
         "c": 4,
         "type": "STRAIGHT",
         "rot": 0
@@ -1267,18 +1389,22 @@
     ],
     "rocks": [
       {
-        "r": 1,
-        "c": 2
-      },
-      {
         "r": 0,
-        "c": 2
+        "c": 3
       }
     ],
     "tray": [
       {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
         "type": "CURVE",
         "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
       },
       {
         "type": "CURVE",
@@ -1287,57 +1413,49 @@
       {
         "type": "STRAIGHT",
         "rot": 0
-      },
-      {
-        "type": "CURVE",
-        "rot": 3
-      },
-      {
-        "type": "CURVE",
-        "rot": 1
       }
     ],
     "solution": [
       {
-        "r": 1,
+        "r": 0,
         "c": 1,
-        "type": "CURVE",
-        "rot": 2
-      },
-      {
-        "r": 2,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 2,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
-        "r": 2,
-        "c": 3,
+        "r": 0,
+        "c": 2,
         "type": "CURVE",
-        "rot": 3
+        "rot": 2
       },
       {
         "r": 1,
-        "c": 3,
-        "type": "CURVE",
+        "c": 2,
+        "type": "STRAIGHT",
         "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
       }
     ]
   },
   {
     "id": 21,
-    "group": "G",
-    "rows": 3,
-    "cols": 5,
+    "group": "I",
+    "rows": 4,
+    "cols": 6,
     "tapRow": 1,
-    "plantRow": 1,
-    "rotatable": false,
+    "plantRow": 3,
+    "rotatable": true,
     "fixed": [
       {
         "r": 1,
@@ -1346,31 +1464,40 @@
         "rot": 0
       },
       {
-        "r": 1,
-        "c": 3,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 1,
-        "c": 4,
+        "r": 3,
+        "c": 5,
         "type": "STRAIGHT",
         "rot": 0
       }
     ],
-    "rocks": [
-      {
-        "r": 0,
-        "c": 1
-      }
-    ],
+    "rocks": [],
     "tray": [
       {
-        "type": "TEE",
-        "rot": 0
+        "type": "STRAIGHT",
+        "rot": 1
       },
       {
         "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
         "rot": 0
       }
     ],
@@ -1378,12 +1505,36 @@
       {
         "r": 1,
         "c": 1,
-        "type": "TEE",
+        "type": "STRAIGHT",
         "rot": 0
       },
       {
         "r": 1,
         "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 4,
         "type": "STRAIGHT",
         "rot": 0
       }
@@ -1391,53 +1542,47 @@
   },
   {
     "id": 22,
-    "group": "G",
+    "group": "I",
     "rows": 4,
-    "cols": 5,
-    "tapRow": 0,
-    "plantRow": 2,
+    "cols": 6,
+    "tapRow": 3,
+    "plantRow": 1,
     "rotatable": true,
     "fixed": [
       {
-        "r": 0,
+        "r": 3,
         "c": 0,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
-        "r": 2,
-        "c": 2,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 4,
+        "r": 1,
+        "c": 5,
         "type": "STRAIGHT",
         "rot": 0
       }
     ],
     "rocks": [
       {
-        "r": 1,
-        "c": 3
-      },
-      {
-        "r": 0,
-        "c": 2
+        "r": 3,
+        "c": 4
       }
     ],
     "tray": [
       {
         "type": "CURVE",
-        "rot": 3
-      },
-      {
-        "type": "STRAIGHT",
         "rot": 0
       },
       {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
         "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
         "rot": 1
       },
       {
@@ -1445,32 +1590,48 @@
         "rot": 1
       },
       {
-        "type": "CURVE",
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
         "rot": 1
       }
     ],
     "solution": [
       {
-        "r": 0,
+        "r": 3,
         "c": 1,
         "type": "CURVE",
-        "rot": 2
+        "rot": 3
       },
       {
-        "r": 1,
+        "r": 2,
         "c": 1,
         "type": "STRAIGHT",
         "rot": 1
       },
       {
-        "r": 2,
+        "r": 1,
         "c": 1,
         "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
         "rot": 0
       },
       {
-        "r": 2,
+        "r": 1,
         "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
         "type": "STRAIGHT",
         "rot": 0
       }
@@ -1478,24 +1639,30 @@
   },
   {
     "id": 23,
-    "group": "G",
+    "group": "I",
     "rows": 4,
     "cols": 6,
-    "tapRow": 3,
+    "tapRow": 0,
     "plantRow": 0,
     "rotatable": true,
     "fixed": [
       {
-        "r": 3,
+        "r": 0,
         "c": 0,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
         "r": 0,
-        "c": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 1,
         "type": "STRAIGHT",
-        "rot": 0
+        "rot": 1
       },
       {
         "r": 0,
@@ -1504,80 +1671,71 @@
         "rot": 0
       }
     ],
-    "rocks": [
-      {
-        "r": 1,
-        "c": 2
-      },
-      {
-        "r": 2,
-        "c": 3
-      }
-    ],
+    "rocks": [],
     "tray": [
       {
         "type": "CURVE",
         "rot": 2
       },
       {
-        "type": "TEE",
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
         "rot": 2
       },
       {
         "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "type": "CURVE",
-        "rot": 0
-      },
-      {
-        "type": "STRAIGHT",
         "rot": 1
       },
       {
-        "type": "STRAIGHT",
-        "rot": 1
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
+        "type": "TEE",
+        "rot": 2
       }
     ],
     "solution": [
       {
-        "r": 3,
+        "r": 2,
         "c": 1,
         "type": "CURVE",
-        "rot": 3
+        "rot": 0
       },
       {
         "r": 2,
-        "c": 1,
-        "type": "TEE",
-        "rot": 3
-      },
-      {
-        "r": 1,
-        "c": 1,
-        "type": "STRAIGHT",
-        "rot": 1
-      },
-      {
-        "r": 0,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 1
-      },
-      {
-        "r": 0,
         "c": 2,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
         "r": 0,
         "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
         "type": "STRAIGHT",
         "rot": 0
       }
@@ -1585,402 +1743,7 @@
   },
   {
     "id": 24,
-    "group": "G",
-    "rows": 4,
-    "cols": 5,
-    "tapRow": 0,
-    "plantRow": 2,
-    "rotatable": false,
-    "fixed": [
-      {
-        "r": 0,
-        "c": 0,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 4,
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ],
-    "rocks": [],
-    "tray": [
-      {
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "type": "CURVE",
-        "rot": 2
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 1
-      },
-      {
-        "type": "CURVE",
-        "rot": 0
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ],
-    "solution": [
-      {
-        "r": 0,
-        "c": 1,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 0,
-        "c": 2,
-        "type": "CURVE",
-        "rot": 2
-      },
-      {
-        "r": 1,
-        "c": 2,
-        "type": "STRAIGHT",
-        "rot": 1
-      },
-      {
-        "r": 2,
-        "c": 2,
-        "type": "CURVE",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 3,
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ]
-  },
-  {
-    "id": 25,
-    "group": "G",
-    "rows": 3,
-    "cols": 4,
-    "tapRow": 1,
-    "plantRow": 1,
-    "rotatable": false,
-    "fixed": [
-      {
-        "r": 1,
-        "c": 0,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 1,
-        "c": 3,
-        "type": "CURVE",
-        "rot": 0
-      }
-    ],
-    "rocks": [
-      {
-        "r": 1,
-        "c": 2
-      },
-      {
-        "r": 2,
-        "c": 1
-      }
-    ],
-    "tray": [
-      {
-        "type": "CURVE",
-        "rot": 3
-      },
-      {
-        "type": "CURVE",
-        "rot": 1
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "type": "CURVE",
-        "rot": 2
-      }
-    ],
-    "solution": [
-      {
-        "r": 1,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 3
-      },
-      {
-        "r": 0,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 1
-      },
-      {
-        "r": 0,
-        "c": 2,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 0,
-        "c": 3,
-        "type": "CURVE",
-        "rot": 2
-      }
-    ]
-  },
-  {
-    "id": 26,
-    "group": "H",
-    "rows": 3,
-    "cols": 5,
-    "tapRow": 1,
-    "plantRow": 1,
-    "rotatable": false,
-    "fixed": [
-      {
-        "r": 1,
-        "c": 0,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 1,
-        "c": 4,
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ],
-    "rocks": [
-      {
-        "r": 1,
-        "c": 2
-      },
-      {
-        "r": 0,
-        "c": 2
-      }
-    ],
-    "tray": [
-      {
-        "type": "CURVE",
-        "rot": 2
-      },
-      {
-        "type": "CURVE",
-        "rot": 0
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "type": "CURVE",
-        "rot": 3
-      },
-      {
-        "type": "CURVE",
-        "rot": 1
-      }
-    ],
-    "solution": [
-      {
-        "r": 1,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 2
-      },
-      {
-        "r": 2,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 2,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 3,
-        "type": "CURVE",
-        "rot": 3
-      },
-      {
-        "r": 1,
-        "c": 3,
-        "type": "CURVE",
-        "rot": 1
-      }
-    ]
-  },
-  {
-    "id": 27,
-    "group": "H",
-    "rows": 3,
-    "cols": 5,
-    "tapRow": 1,
-    "plantRow": 1,
-    "rotatable": false,
-    "fixed": [
-      {
-        "r": 1,
-        "c": 0,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 1,
-        "c": 4,
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ],
-    "rocks": [],
-    "tray": [
-      {
-        "type": "TEE",
-        "rot": 0
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ],
-    "solution": [
-      {
-        "r": 1,
-        "c": 1,
-        "type": "TEE",
-        "rot": 0
-      },
-      {
-        "r": 1,
-        "c": 2,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 1,
-        "c": 3,
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ]
-  },
-  {
-    "id": 28,
-    "group": "H",
-    "rows": 4,
-    "cols": 5,
-    "tapRow": 0,
-    "plantRow": 2,
-    "rotatable": true,
-    "fixed": [
-      {
-        "r": 0,
-        "c": 0,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 4,
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ],
-    "rocks": [
-      {
-        "r": 1,
-        "c": 3
-      },
-      {
-        "r": 0,
-        "c": 2
-      },
-      {
-        "r": 0,
-        "c": 3
-      }
-    ],
-    "tray": [
-      {
-        "type": "CURVE",
-        "rot": 3
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "type": "CURVE",
-        "rot": 1
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 1
-      },
-      {
-        "type": "CURVE",
-        "rot": 1
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ],
-    "solution": [
-      {
-        "r": 0,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 2
-      },
-      {
-        "r": 1,
-        "c": 1,
-        "type": "STRAIGHT",
-        "rot": 1
-      },
-      {
-        "r": 2,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 3,
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "r": 2,
-        "c": 2,
-        "type": "STRAIGHT",
-        "rot": 0
-      }
-    ]
-  },
-  {
-    "id": 29,
-    "group": "H",
+    "group": "I",
     "rows": 4,
     "cols": 6,
     "tapRow": 3,
@@ -1990,8 +1753,445 @@
       {
         "r": 3,
         "c": 0,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 5,
         "type": "STRAIGHT",
         "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 3,
+        "c": 2
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "group": "I",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 3,
+    "plantRow": 3,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 3,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 3
+      },
+      {
+        "r": 1,
+        "c": 3
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 0
+      }
+    ],
+    "solution": [
+      {
+        "r": 3,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "group": "J",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 3,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "group": "J",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 3,
+    "plantRow": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 3,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 4
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "group": "J",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 0,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
       },
       {
         "r": 0,
@@ -2003,11 +2203,11 @@
     "rocks": [
       {
         "r": 1,
-        "c": 2
+        "c": 1
       },
       {
         "r": 2,
-        "c": 3
+        "c": 2
       }
     ],
     "tray": [
@@ -2016,12 +2216,8 @@
         "rot": 2
       },
       {
-        "type": "TEE",
-        "rot": 2
-      },
-      {
         "type": "STRAIGHT",
-        "rot": 0
+        "rot": 1
       },
       {
         "type": "CURVE",
@@ -2029,19 +2225,23 @@
       },
       {
         "type": "STRAIGHT",
-        "rot": 1
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
       },
       {
         "type": "STRAIGHT",
         "rot": 1
       },
       {
-        "type": "STRAIGHT",
-        "rot": 0
-      },
-      {
-        "type": "STRAIGHT",
-        "rot": 0
+        "type": "TEE",
+        "rot": 3
       }
     ],
     "solution": [
@@ -2049,40 +2249,159 @@
         "r": 3,
         "c": 1,
         "type": "CURVE",
-        "rot": 3
+        "rot": 0
       },
       {
-        "r": 2,
-        "c": 1,
-        "type": "TEE",
-        "rot": 3
-      },
-      {
-        "r": 1,
-        "c": 1,
-        "type": "STRAIGHT",
-        "rot": 1
-      },
-      {
-        "r": 0,
-        "c": 1,
-        "type": "CURVE",
-        "rot": 1
-      },
-      {
-        "r": 0,
+        "r": 3,
         "c": 2,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
+        "r": 3,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
         "r": 0,
         "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "group": "J",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 0,
+    "plantRow": 3,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 0,
         "type": "STRAIGHT",
         "rot": 0
       },
       {
         "r": 0,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 4
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 0
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
         "c": 4,
         "type": "STRAIGHT",
         "rot": 0
@@ -2091,12 +2410,12 @@
   },
   {
     "id": 30,
-    "group": "H",
+    "group": "J",
     "rows": 4,
-    "cols": 5,
+    "cols": 6,
     "tapRow": 0,
-    "plantRow": 2,
-    "rotatable": false,
+    "plantRow": 0,
+    "rotatable": true,
     "fixed": [
       {
         "r": 0,
@@ -2105,8 +2424,14 @@
         "rot": 0
       },
       {
-        "r": 2,
-        "c": 4,
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 0,
+        "c": 5,
         "type": "STRAIGHT",
         "rot": 0
       }
@@ -2115,12 +2440,16 @@
       {
         "r": 0,
         "c": 3
+      },
+      {
+        "r": 2,
+        "c": 4
       }
     ],
     "tray": [
       {
         "type": "STRAIGHT",
-        "rot": 0
+        "rot": 2
       },
       {
         "type": "CURVE",
@@ -2135,6 +2464,2229 @@
         "rot": 0
       },
       {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "group": "K",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 0,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 3,
+        "c": 2
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "group": "K",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 2,
+        "c": 2
+      },
+      {
+        "r": 2,
+        "c": 4
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "group": "K",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 0,
+    "plantRow": 0,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 3,
+        "c": 3
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "group": "K",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 3,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 4
+      },
+      {
+        "r": 0,
+        "c": 2
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 3,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "group": "K",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 0,
+    "plantRow": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 4
+      },
+      {
+        "r": 0,
+        "c": 1
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "group": "L",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 3,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 4
+      },
+      {
+        "r": 2,
+        "c": 0
+      },
+      {
+        "r": 2,
+        "c": 2
+      },
+      {
+        "r": 3,
+        "c": 4
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "group": "L",
+    "rows": 4,
+    "cols": 6,
+    "tapRow": 3,
+    "plantRow": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 2
+      },
+      {
+        "r": 1,
+        "c": 0
+      },
+      {
+        "r": 1,
+        "c": 4
+      },
+      {
+        "r": 2,
+        "c": 4
+      },
+      {
+        "r": 3,
+        "c": 3
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 3
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "group": "L",
+    "rows": 5,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 0,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 1
+      },
+      {
+        "r": 2,
+        "c": 5
+      },
+      {
+        "r": 3,
+        "c": 2
+      },
+      {
+        "r": 3,
+        "c": 3
+      },
+      {
+        "r": 4,
+        "c": 0
+      },
+      {
+        "r": 4,
+        "c": 5
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 3
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "group": "L",
+    "rows": 5,
+    "cols": 6,
+    "tapRow": 4,
+    "plantRow": 2,
+    "plantRow2": 0,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 2
+      },
+      {
+        "r": 1,
+        "c": 2
+      },
+      {
+        "r": 3,
+        "c": 4
+      },
+      {
+        "r": 4,
+        "c": 1
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 4,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 3
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "group": "L",
+    "rows": 4,
+    "cols": 7,
+    "tapRow": 3,
+    "plantRow": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 3,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 0
+      },
+      {
+        "r": 1,
+        "c": 6
+      },
+      {
+        "r": 2,
+        "c": 1
+      },
+      {
+        "r": 2,
+        "c": 4
+      },
+      {
+        "r": 3,
+        "c": 1
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 3
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 1
+      },
+      {
+        "r": 1,
+        "c": 4
+      },
+      {
+        "r": 1,
+        "c": 5
+      },
+      {
+        "r": 2,
+        "c": 2
+      },
+      {
+        "r": 2,
+        "c": 3
+      },
+      {
+        "r": 3,
+        "c": 3
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 3,
+    "plantRow": 4,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 4
+      },
+      {
+        "r": 0,
+        "c": 6
+      },
+      {
+        "r": 2,
+        "c": 0
+      },
+      {
+        "r": 2,
+        "c": 5
+      },
+      {
+        "r": 3,
+        "c": 1
+      },
+      {
+        "r": 3,
+        "c": 5
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 3
+      },
+      {
+        "r": 0,
+        "c": 4
+      },
+      {
+        "r": 0,
+        "c": 6
+      },
+      {
+        "r": 4,
+        "c": 0
+      },
+      {
+        "r": 4,
+        "c": 1
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 4,
+    "plantRow": 0,
+    "plantRow2": 4,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 3
+      },
+      {
+        "r": 1,
+        "c": 5
+      },
+      {
+        "r": 2,
+        "c": 2
+      },
+      {
+        "r": 2,
+        "c": 6
+      },
+      {
+        "r": 3,
+        "c": 1
+      },
+      {
+        "r": 3,
+        "c": 4
+      },
+      {
+        "r": 4,
+        "c": 4
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 4,
+    "plantRow": 4,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 2
+      },
+      {
+        "r": 1,
+        "c": 4
+      },
+      {
+        "r": 2,
+        "c": 1
+      },
+      {
+        "r": 3,
+        "c": 1
+      },
+      {
+        "r": 3,
+        "c": 4
+      },
+      {
+        "r": 3,
+        "c": 6
+      },
+      {
+        "r": 4,
+        "c": 3
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
         "type": "STRAIGHT",
         "rot": 0
       }
@@ -2142,9 +4694,807 @@
     "solution": [
       {
         "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
         "c": 1,
         "type": "STRAIGHT",
         "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 4,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 1
+      },
+      {
+        "r": 1,
+        "c": 2
+      },
+      {
+        "r": 2,
+        "c": 1
+      },
+      {
+        "r": 2,
+        "c": 4
+      },
+      {
+        "r": 3,
+        "c": 0
+      },
+      {
+        "r": 3,
+        "c": 4
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 0,
+    "plantRow": 4,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 1
+      },
+      {
+        "r": 1,
+        "c": 3
+      },
+      {
+        "r": 1,
+        "c": 4
+      },
+      {
+        "r": 2,
+        "c": 1
+      },
+      {
+        "r": 4,
+        "c": 4
+      },
+      {
+        "r": 4,
+        "c": 5
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 5,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 0,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 4,
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 3
+      },
+      {
+        "r": 1,
+        "c": 5
+      },
+      {
+        "r": 2,
+        "c": 2
+      },
+      {
+        "r": 2,
+        "c": 3
+      },
+      {
+        "r": 3,
+        "c": 5
+      },
+      {
+        "r": 4,
+        "c": 3
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 3,
+    "plantRow": 4,
+    "plantRow2": 0,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 4,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 3
+      }
+    ],
+    "rocks": [
+      {
+        "r": 1,
+        "c": 3
+      },
+      {
+        "r": 1,
+        "c": 6
+      },
+      {
+        "r": 2,
+        "c": 0
+      },
+      {
+        "r": 2,
+        "c": 2
+      },
+      {
+        "r": 3,
+        "c": 1
+      },
+      {
+        "r": 4,
+        "c": 4
+      }
+    ],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 1,
+    "plantRow": 0,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 0,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 1
       },
       {
         "r": 0,
@@ -2167,6 +5517,3469 @@
       {
         "r": 2,
         "c": 3,
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 3
+      },
+      {
+        "r": 0,
+        "c": 5
+      },
+      {
+        "r": 1,
+        "c": 3
+      },
+      {
+        "r": 2,
+        "c": 0
+      },
+      {
+        "r": 2,
+        "c": 1
+      },
+      {
+        "r": 3,
+        "c": 4
+      },
+      {
+        "r": 3,
+        "c": 5
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "solution": [
+      {
+        "r": 0,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 0,
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "r": 1,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "CURVE",
+        "rot": 3
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "group": "L",
+    "rows": 3,
+    "cols": 4,
+    "tapRow": 1,
+    "plantRow": 0,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "group": "L",
+    "rows": 3,
+    "cols": 5,
+    "tapRow": 1,
+    "plantRow": 2,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "group": "L",
+    "rows": 3,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 0,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "group": "L",
+    "rows": 5,
+    "cols": 5,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 55,
+    "group": "L",
+    "rows": 5,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 56,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 57,
+    "group": "L",
+    "rows": 3,
+    "cols": 4,
+    "tapRow": 1,
+    "plantRow": 2,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "group": "L",
+    "rows": 3,
+    "cols": 5,
+    "tapRow": 1,
+    "plantRow": 0,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "group": "L",
+    "rows": 3,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 2,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "group": "L",
+    "rows": 5,
+    "cols": 5,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      }
+    ],
+    "plantRow3": 0
+  },
+  {
+    "id": 61,
+    "group": "L",
+    "rows": 5,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      }
+    ],
+    "plantRow3": 0
+  },
+  {
+    "id": 62,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 0
+  },
+  {
+    "id": 63,
+    "group": "L",
+    "rows": 3,
+    "cols": 5,
+    "tapRow": 1,
+    "plantRow": 2,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "group": "L",
+    "rows": 3,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 0,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 65,
+    "group": "L",
+    "rows": 5,
+    "cols": 5,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 66,
+    "group": "L",
+    "rows": 5,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 67,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 0
+      }
+    ],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 68,
+    "group": "L",
+    "rows": 3,
+    "cols": 5,
+    "tapRow": 1,
+    "plantRow": 0,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "group": "L",
+    "rows": 3,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 2,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "group": "L",
+    "rows": 5,
+    "cols": 5,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "plantRow3": 0
+  },
+  {
+    "id": 71,
+    "group": "L",
+    "rows": 5,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 0
+  },
+  {
+    "id": 72,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 4,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 0,
+        "c": 0
+      }
+    ],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 4,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 0
+  },
+  {
+    "id": 73,
+    "group": "L",
+    "rows": 3,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 0,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "group": "L",
+    "rows": 5,
+    "cols": 5,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "rocks": [
+      {
+        "r": 4,
+        "c": 2
+      }
+    ],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 75,
+    "group": "L",
+    "rows": 5,
+    "cols": 6,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 4,
+        "c": 2
+      }
+    ],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 2
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 76,
+    "group": "L",
+    "rows": 5,
+    "cols": 7,
+    "tapRow": 2,
+    "plantRow": 0,
+    "plantRow2": 2,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 2,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 3,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 0,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 4,
+        "c": 6,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 1,
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [
+      {
+        "r": 4,
+        "c": 2
+      }
+    ],
+    "tray": [
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 2
+      },
+      {
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      }
+    ],
+    "solution": [
+      {
+        "r": 2,
+        "c": 1,
+        "type": "TEE",
+        "rot": 2
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 1
+      },
+      {
+        "r": 4,
+        "c": 3,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 0,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "plantRow3": 4
+  },
+  {
+    "id": 77,
+    "group": "L",
+    "rows": 3,
+    "cols": 6,
+    "tapRow": 1,
+    "plantRow": 2,
+    "plantRow2": 1,
+    "rotatable": true,
+    "fixed": [
+      {
+        "r": 1,
+        "c": 0,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 5,
+        "type": "STRAIGHT",
+        "rot": 0
+      }
+    ],
+    "rocks": [],
+    "tray": [
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "CURVE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "TEE",
+        "rot": 3
+      },
+      {
+        "type": "STRAIGHT",
+        "rot": 1
+      }
+    ],
+    "solution": [
+      {
+        "r": 1,
+        "c": 1,
+        "type": "TEE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 1,
+        "type": "CURVE",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 2,
+        "c": 4,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 2,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 3,
+        "type": "STRAIGHT",
+        "rot": 0
+      },
+      {
+        "r": 1,
+        "c": 4,
         "type": "STRAIGHT",
         "rot": 0
       }
