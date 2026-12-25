@@ -12,4 +12,7 @@ function singlePath(level,grid){
  return null;
 }
 
-export function pathFor(level,grid){const first=singlePath(level,grid);if(!first)return null;if(Number.isInteger(level.plantRow2)&&level.plantRow2>=0){const second=singlePath({...level,plantRow:level.plantRow2},grid);return second?[...new Set([...first,...second])]:null}return first}
+export function pathFor(level,grid){
+ const paths=[level.plantRow,...['plantRow2','plantRow3'].map(k=>level[k]).filter(r=>Number.isInteger(r)&&r>=0)].map(plantRow=>singlePath({...level,plantRow},grid));
+ return paths.every(Boolean)?[...new Set(paths.flat())]:null;
+}
