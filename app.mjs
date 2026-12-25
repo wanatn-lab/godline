@@ -4,6 +4,7 @@ import {fitSprite,pointOnRoute,animationProgress} from './motion.mjs';
 import {routes} from './rail.mjs';
 import {garden,drawTower,towerSize} from './abc-art.mjs';
 import {BackgroundMusic} from './music.mjs';
+import {SoundEffects} from './sfx.mjs';
 const $=id=>document.getElementById(id), c=$('canvas'), screen=c.getContext('2d'), menu=$('menu'), game=$('game'), msg=$('message');
 const stage=document.createElement('canvas');
 stage.width=1280;stage.height=800;
@@ -28,6 +29,12 @@ const names=['monster.png','monster_bird.png','monster_dragon.png','monster_ston
 const scenes=['rail_mine.png','rail_woodland.png','rail_desert.png','rail_park.png','rail_volcano.png','rail_ruins.png'];
 const cache=new Map();function img(name){if(!cache.has(name)){let i=new Image();i.src=asset(name);cache.set(name,i)}return cache.get(name)}
 const rand=n=>Math.floor(Math.random()*n);let data=null,state=null,strokes=[],paths=[],stroke=0,trace=null,offSince=0,paused=false,storage=browserStorage(),storageSafe=true,last=0,anim=null,sceneClock=0,walker=null;
+const sfx=new SoundEffects({storage:storage.ok?storage.value:null});
+function updateEffectsButton(){ $('effects').textContent=sfx.enabled?'เอฟเฟกต์ เปิด':'เอฟเฟกต์ ปิด'; $('effects').setAttribute('aria-pressed',String(sfx.enabled)); }
+updateEffectsButton();
+$('effects').onclick=()=>{sfx.setEnabled(!sfx.enabled);updateEffectsButton();if(sfx.enabled){sfx.play('ui_tap');syncRailSound();}};
+function syncRailSound(){if(state?.mode==='rail'&&!paused&&!anim&&!document.hidden)sfx.play('cart_roll_loop',.15,true);else sfx.stopLoop();}
+let soundTick=-1, soundStep=-1, soundChase=-1;
 const music=new BackgroundMusic({storage:storage.ok?storage.value:null,onBlocked:()=>{msg.textContent='แตะปุ่มเพลงเพื่อเปิดเสียง';}});
 function updateMusicButton(){
  $('music').textContent=music.enabled?'เพลง เปิด':'เพลง ปิด';
@@ -40,14 +47,14 @@ function storageKey(mode,range){return mode==='rail'?'rail_'+range:mode}
 function save(){if(!storage.ok||!storageSafe)return;const r=saveProgress(storage.value,storageKey(state.mode,state.range),state);if(!r.ok){storageSafe=false;msg.textContent='บันทึกในเบราว์เซอร์ไม่ได้ ความคืบหน้าอาจหายเมื่อปิดหน้า'}}
 function valid(s,mode){return s&&s.mode===mode&&Number.isInteger(s.index)&&s.index>=0&&s.index<(mode==='thai'?44:mode==='rail'?20:52)&&Number.isInteger(s.stroke)&&s.stroke>=0&&Array.isArray(s.done)&&s.done.length===s.stroke&&s.done.length<=8&&s.done.every(n=>Number.isFinite(n)&&n>=0)&&Number.isInteger(s.hp)&&s.hp>=0&&s.hp<=5&&Number.isInteger(s.enemyHp)&&s.enemyHp>=0&&s.enemyHp<=5&&Number.isInteger(s.scene)&&s.scene>=0&&s.scene<scenes.length&&Number.isInteger(s.track)&&s.track>=0&&s.track<routes.length&&Number.isInteger(s.hero)&&s.hero>=0&&s.hero<names.length&&Number.isInteger(s.enemy)&&s.enemy>=0&&s.enemy<names.length&&Number.isFinite(s.seconds)&&s.seconds>=0&&(mode!=='rail'||s.seconds<=90)&&(mode!=='rail'||((s.range===1&&s.index<10)||(s.range===11&&s.index>=10)));}
 function setup(mode,range){const length=mode==='thai'?44:mode==='rail'?20:52;state={mode,index:mode==='rail'&&range===11?10:0,stroke:0,done:[],scene:rand(6),track:rand(7),hero:mode==='abc'?0:rand(11),enemy:rand(11),hp:5,enemyHp:5,seconds:0,mistakes:0,range:range||1};if(state.enemy===state.hero)state.enemy=(state.enemy+1)%11;}
-function start(mode,range){if(!data)return;music.start(mode);storageSafe=storage.ok;msg.textContent='';let saved=storage.ok?loadProgress(storage.value,storageKey(mode,range||1)):{ok:false};if(saved.ok&&saved.value&&valid(saved.value,mode)&&!(mode==='rail'&&range&&saved.value.range!==range))state=saved.value;else{if(!saved.ok||(saved.value&&!valid(saved.value,mode))){storageSafe=false;msg.textContent='ไม่สามารถอ่านข้อมูลเดิมได้ จึงยังไม่เขียนทับข้อมูลที่บันทึกไว้'}setup(mode,range)}if(mode==='abc'){state.hero=0;if(!Number.isInteger(state.mistakes)||state.mistakes<0)state.mistakes=0}menu.hidden=true;game.hidden=false;game.dataset.mode=mode;document.body.classList.add('playing');window.scrollTo(0,0);$('overlay').hidden=true;paused=false;anim=null;loadLetter();if(state.pending==='success'){delete state.pending;success()}else if(state.pending==='mistake'){retryABC()}else save()}
+function start(mode,range){if(!data)return;sfx.resume();soundTick=soundStep=soundChase=-1;music.start(mode);storageSafe=storage.ok;msg.textContent='';let saved=storage.ok?loadProgress(storage.value,storageKey(mode,range||1)):{ok:false};if(saved.ok&&saved.value&&valid(saved.value,mode)&&!(mode==='rail'&&range&&saved.value.range!==range))state=saved.value;else{if(!saved.ok||(saved.value&&!valid(saved.value,mode))){storageSafe=false;msg.textContent='ไม่สามารถอ่านข้อมูลเดิมได้ จึงยังไม่เขียนทับข้อมูลที่บันทึกไว้'}setup(mode,range)}if(mode==='abc'){state.hero=0;if(!Number.isInteger(state.mistakes)||state.mistakes<0)state.mistakes=0}menu.hidden=true;game.hidden=false;game.dataset.mode=mode;document.body.classList.add('playing');window.scrollTo(0,0);$('overlay').hidden=true;paused=false;anim=null;loadLetter();if(state.pending==='success'){delete state.pending;success()}else if(state.pending==='mistake'){retryABC()}else save();syncRailSound()}
 function chooseMode(mode){if(!['abc','rail','battle'].includes(mode))return;if(mode==='rail'){menu.innerHTML='<h1>เลือกชุดตัวเลข</h1><div class="choices"><button id="r1">1–10</button><button id="r11">11–20</button></div><p><button id="back">← กลับ</button></p>';$('r1').onclick=()=>start('rail',1);$('r11').onclick=()=>start('rail',11);$('back').onclick=()=>location.reload();}else start(mode)}
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>chooseMode(b.dataset.mode));
 function loadLetter(){const mode=state.mode, source=mode==='rail'?data.numbers:data.abc;const item=source[state.index];const shift=-275;strokes=item.strokes.map(s=>s.map(([x,y])=>[x+shift,y]));if(!Number.isInteger(state.stroke)||state.stroke>=strokes.length||state.stroke<0||state.done.length>state.stroke){state.stroke=0;state.done=[]}paths=strokes.map(path=>new TraceStroke(path).path);stroke=state.stroke;trace=new TraceStroke(strokes[stroke]);if(Number.isFinite(state.partial)&&state.partial>=0&&state.partial<trace.path.length)trace.progress=state.partial;offSince=0;const pos=trace.position();walker=[pos[0]-34,pos[1]+64];$('title').textContent=({'abc':'ไคจูถล่มตึก','rail':'รถรางตัวเลข','battle':'ประลองไคจู'})[mode]+' · '+item.label;preloadScene();}
-function overlay(title,text,button,action){paused=true;music.suspend();$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('continue').textContent=button;$('overlay').hidden=false;$('continue').onclick=()=>{$('overlay').hidden=true;paused=false;last=0;music.resume();action()}}
-function beginSuccess(){trace.up();offSince=0;const failed=state.mode==='abc'&&state.mistakes>0;state.stroke=Math.max(0,strokes.length-1);state.done=state.done.slice(0,state.stroke);state.partial=0;state.pending=failed?'mistake':'success';save();anim={kind:failed?'mistake':'success',elapsed:0,duration:failed?3.8:state.mode==='abc'?5.4:state.mode==='rail'?2.5:1.6,launch:walker?walker.slice():[130,620]};$('reset').disabled=true;}
+function overlay(title,text,button,action){paused=true;sfx.stopAll();if(title.includes('ชนะ')||title.includes('สำเร็จ')||title.includes('ครบ'))sfx.play('round_win');else sfx.play('round_retry');music.suspend();$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('continue').textContent=button;$('overlay').hidden=false;$('continue').onclick=()=>{$('overlay').hidden=true;paused=false;last=0;music.resume();action();syncRailSound()}}
+function beginSuccess(){sfx.stopLoop();trace.up();offSince=0;const failed=state.mode==='abc'&&state.mistakes>0;state.stroke=Math.max(0,strokes.length-1);state.done=state.done.slice(0,state.stroke);state.partial=0;state.pending=failed?'mistake':'success';save();anim={kind:failed?'mistake':'success',elapsed:0,duration:failed?3.8:state.mode==='abc'?5.4:state.mode==='rail'?2.5:1.6,launch:walker?walker.slice():[130,620]};$('reset').disabled=true;sfx.play(failed?'trace_retry':'trace_complete');}
 function retryABC(){delete state.pending;state.stroke=0;state.done=[];state.partial=0;state.mistakes=0;loadLetter();save();msg.textContent='ลองลากตามเส้นอีกครั้งนะ'}
-function success(){delete state.pending;state.mistakes=0;state.partial=0;state.stroke=0;state.done=[];if(state.mode==='battle'){state.enemyHp=Math.max(0,state.enemyHp-1);state.index++;if(state.enemyHp===0||state.index===52){const finish=state.index>=52;if(finish)state.index=0;save();overlay('ชนะรอบนี้!','พักสายตาได้ แล้วค่อยเล่นต่อ',finish?'กลับเมนู':'รอบต่อไป',()=>{if(finish){state.index=0;state.hp=5;state.enemyHp=5;save();back()}else{state.hp=5;state.enemyHp=Math.min(5,26-state.index%26);state.hero=rand(11);state.enemy=(state.hero+1+rand(10))%11;loadLetter();save()}});return;}}else{state.index++;if(state.mode==='rail'){const end=state.range===11?20:10;if(state.index>=end){state.index=state.range===11?10:0;state.seconds=0;save();overlay('ออกจากอุโมงค์สำเร็จ!','เขียนครบชุดแล้ว พักสายตากันนะ','กลับเมนู',()=>{state.index=state.range===11?10:0;save();back()});return}state.track=(state.track+1+rand(6))%7;state.scene=rand(6);state.enemy=(state.enemy+1+rand(10))%11;state.seconds=0;}else if(state.index>=(state.mode==='thai'?44:52)){state.index=0;save();overlay('เขียนครบแล้ว!','เก่งมาก พักสายตากันนะ','กลับเมนู',()=>{state.index=0;save();back()});return;}}loadLetter();save()}
+function success(){delete state.pending;state.mistakes=0;state.partial=0;state.stroke=0;state.done=[];if(state.mode==='battle'){state.enemyHp=Math.max(0,state.enemyHp-1);state.index++;if(state.enemyHp===0||state.index===52){const finish=state.index>=52;if(finish)state.index=0;save();overlay('ชนะรอบนี้!','พักสายตาได้ แล้วค่อยเล่นต่อ',finish?'กลับเมนู':'รอบต่อไป',()=>{if(finish){state.index=0;state.hp=5;state.enemyHp=5;save();back()}else{state.hp=5;state.enemyHp=Math.min(5,26-state.index%26);state.hero=rand(11);state.enemy=(state.hero+1+rand(10))%11;loadLetter();save()}});return;}}else{state.index++;if(state.mode==='rail'){const end=state.range===11?20:10;if(state.index>=end){state.index=state.range===11?10:0;state.seconds=0;save();overlay('ออกจากอุโมงค์สำเร็จ!','เขียนครบชุดแล้ว พักสายตากันนะ','กลับเมนู',()=>{state.index=state.range===11?10:0;save();back()});return}state.track=(state.track+1+rand(6))%7;state.scene=rand(6);state.enemy=(state.enemy+1+rand(10))%11;state.seconds=0;soundTick=soundStep=soundChase=-1;}else if(state.index>=(state.mode==='thai'?44:52)){state.index=0;save();overlay('เขียนครบแล้ว!','เก่งมาก พักสายตากันนะ','กลับเมนู',()=>{state.index=0;save();back()});return;}}loadLetter();save()}
 function failBattle(){if(paused||anim||state.mode!=='battle')return;offSince=0;trace.up();anim={kind:'counter',elapsed:0,duration:1.6};$('reset').disabled=true;}
 function finishCounter(){state.hp=Math.max(0,state.hp-1);state.stroke=0;state.done=[];state.partial=0;if(!state.hp){save();overlay('ลองอีกครั้งนะ','พักก่อนก็ได้ แล้วค่อยกลับมาเขียนตัวเดิม','ลองอีกครั้ง',()=>{state.hp=5;loadLetter();save()})}else{loadLetter();save();msg.textContent='ลองลากตามเส้นอีกครั้งนะ'}}
 function pointer(event){
@@ -66,6 +73,7 @@ c.addEventListener('pointerdown',event=>{
   const [x,y]=point;
   if(x<0||x>465||y<86||y>660||!trace.down(point))return;
   event.preventDefault();
+  sfx.play('trace_start',.25);
   activePointer=event.pointerId;
   c.setPointerCapture(activePointer);
 });
@@ -106,7 +114,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture']){
   c.addEventListener(type,finishPointer);
 }
 portrait.addEventListener('change',stopTracing);
-$('hint').onclick=()=>{msg.textContent='เริ่มที่จุดสีส้ม หรือจุดที่ลากค้างไว้'};$('reset').onclick=()=>{state.stroke=0;state.done=[];state.partial=0;state.mistakes=0;loadLetter();save()};function back(){music.stop();anim=null;game.hidden=true;menu.hidden=false;state=null;location.reload()}$('home').onclick=back;
+$('hint').onclick=()=>{msg.textContent='เริ่มที่จุดสีส้ม หรือจุดที่ลากค้างไว้'};$('reset').onclick=()=>{state.stroke=0;state.done=[];state.partial=0;state.mistakes=0;loadLetter();save()};function back(){sfx.stopAll();music.stop();anim=null;game.hidden=true;menu.hidden=false;state=null;location.reload()}$('home').onclick=back;
 function line(points,color,width,dash=[]){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=width;ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
 function portion(path,progress){const p=path.points,cs=path.cumulative;let out=[p[0]];for(let i=1;i<p.length;i++){if(cs[i]<=progress)out.push(p[i]);else{let t=(progress-cs[i-1])/(cs[i]-cs[i-1]||1);if(t>0)out.push([p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t]);break}}return out}
 function cover(name,x,y,w,h){const i=img(name);if(!i.complete||!i.naturalWidth)return;const scale=Math.max(w/i.naturalWidth,h/i.naturalHeight);const sw=w/scale,sh=h/scale;ctx.drawImage(i,(i.naturalWidth-sw)/2,(i.naturalHeight-sh)/2,sw,sh,x,y,w,h)}
@@ -197,9 +205,33 @@ function drawHealth(x,label,hp,tone){
    ctx.beginPath();ctx.roundRect(x+14+i*41,145,37,13,5);ctx.fill();
  }
 }
+function animationSounds(before, now){
+ const crossed=at=>before<at&&now>=at;
+ if(state.mode==='abc'){
+   if(anim.kind==='success'){
+     if(crossed(.1)||crossed(.55)||crossed(1))sfx.play('kaiju_walk',.25);
+     if(crossed(1.43))sfx.play('kaiju_fire');
+     if(crossed(2.1)){sfx.play('building_hit');sfx.play('building_collapse',.3);}
+   }else if(crossed(.2)||crossed(.7)||crossed(1.2))sfx.play('kaiju_walk',.22);
+ }else if(state.mode==='battle'){
+   if(crossed(.05))sfx.play('battle_windup',.3);
+   if(crossed(.35)){
+     const fighter=anim.kind==='success'?state.hero:state.enemy;
+     const effect=fighter===9?'battle_water':fighter===10||fighter===6?'battle_crystal':'battle_fire';
+     sfx.play(effect,.35);
+   }
+   if(crossed(1.05))sfx.play('battle_hit',.3);
+ }else if(state.mode==='rail'&&anim.kind==='success'&&crossed(.05))sfx.play('cart_escape',.3);
+}
+function railSounds(){
+ const second=Math.floor(state.seconds), step=Math.floor(state.seconds*2), chase=Math.floor(state.seconds/6);
+ if(step!==soundStep){soundStep=step;sfx.play('chase_step',.16);}
+ if(second!==soundTick){soundTick=second;if(second>=80&&second<90)sfx.play('timer_tick',.17);}
+ if(state.seconds%6>=4.08&&chase!==soundChase){soundChase=chase;sfx.play('chase_blast',.23);}
+}
 function render(t){
  if(!state){last=0;requestAnimationFrame(render);return;}
- const dt=last&&!document.hidden?Math.min((t-last)/1000,.1):0;last=t;if(!document.hidden&&!paused){sceneClock+=dt;if(anim){anim.elapsed+=dt;if(anim.elapsed>=anim.duration){const kind=anim.kind;anim=null;$('reset').disabled=false;if(kind==='success')success();else if(kind==='mistake')retryABC();else finishCounter();}}else{if(state.mode==='abc'){const pos=trace.position(),k=Math.min(1,dt*9);walker[0]+=(pos[0]-34-walker[0])*k;walker[1]+=(pos[1]+64-walker[1])*k}if(state.mode==='rail')state.seconds=(state.seconds||0)+dt;if(state.mode==='battle'&&offSince&&t-offSince>=1200)failBattle();if(state.mode==='rail'&&state.seconds>=90){state.seconds=0;state.stroke=0;state.done=[];state.partial=0;loadLetter();save();overlay('ลองอีกครั้งนะ','รถรางพร้อมออกเดินทางอีกครั้ง','เริ่มใหม่',()=>{})}}}
+ const dt=last&&!document.hidden?Math.min((t-last)/1000,.1):0;last=t;if(!document.hidden&&!paused){sceneClock+=dt;if(anim){const before=anim.elapsed;anim.elapsed+=dt;animationSounds(before,anim.elapsed);if(anim.elapsed>=anim.duration){const kind=anim.kind;anim=null;$('reset').disabled=false;if(kind==='success')success();else if(kind==='mistake')retryABC();else finishCounter();syncRailSound();}}else{if(state.mode==='abc'){const pos=trace.position(),k=Math.min(1,dt*9);walker[0]+=(pos[0]-34-walker[0])*k;walker[1]+=(pos[1]+64-walker[1])*k}if(state.mode==='rail'){state.seconds=(state.seconds||0)+dt;railSounds();}if(state.mode==='battle'&&offSince&&t-offSince>=1200)failBattle();if(state.mode==='rail'&&state.seconds>=90){state.seconds=0;state.stroke=0;state.done=[];state.partial=0;loadLetter();save();overlay('ลองอีกครั้งนะ','รถรางพร้อมออกเดินทางอีกครั้ง','เริ่มใหม่',()=>{})}}}
  ctx.clearRect(0,0,1280,800);
  if(state.mode==='abc')ctx.drawImage(gardenArt,0,0);
  else{
@@ -256,4 +288,5 @@ function drawStart(){
  ctx.fillStyle='#bd531e';ctx.fill();
  ctx.strokeStyle='#fff4d5';ctx.lineWidth=3;ctx.stroke();
 }
-document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden)music.suspend();else if(state&&!paused)music.resume();if(document.hidden&&state&&!anim){stopTracing();offSince=0;trace.up();state.partial=trace.progress;save()}});init();requestAnimationFrame(render);
+document.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.id!=='effects')sfx.play('ui_tap',.25)});
+document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){music.suspend();sfx.suspend();}else if(state&&!paused){music.resume();sfx.resume();syncRailSound();}if(document.hidden&&state&&!anim){stopTracing();offSince=0;trace.up();state.partial=trace.progress;save()}});init();requestAnimationFrame(render);

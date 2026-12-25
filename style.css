@@ -145,7 +145,7 @@ button:not(:disabled):hover { box-shadow: 0 0 0 2px #b9854c40; }
   }
 }
 @media (max-width: 650px) and (orientation: portrait) {
-  .bar { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .bar { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px; }
   .bar span { grid-area: 1 / 1 / 2 / -1; }
   .bar #reset { grid-column: auto; justify-self: stretch; }
   .bar button { padding: 5px 4px; }
@@ -154,3 +154,8 @@ button:not(:disabled):hover { box-shadow: 0 0 0 2px #b9854c40; }
   #message:empty + .help { display: none; }
   .bar button { padding-block: 4px; }
 }
+
+.bar #effects { white-space: nowrap; }
+@media (max-width: 650px) and (orientation: portrait) { .bar button { font-size: .72rem; } }
+a.pipe-card{color:inherit;text-decoration:none}
+.pipe-icon{font-size:3rem;justify-content:center;align-items:center}
