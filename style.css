@@ -77,6 +77,7 @@ button:not(:disabled):hover { box-shadow: 0 0 0 2px #b9854c40; }
 .bar { display: flex; gap: 8px; align-items: center; margin: 12px 0 10px; }
 .bar span { flex: 1; text-align: center; font-size: clamp(1rem, 2.15vw, 1.35rem); font-weight: 800; }
 .bar #hint { background: #ffedbf; }
+.bar #music { white-space: nowrap; }
 .board {
   position: relative;
   overflow: hidden;
@@ -144,7 +145,7 @@ button:not(:disabled):hover { box-shadow: 0 0 0 2px #b9854c40; }
   }
 }
 @media (max-width: 650px) and (orientation: portrait) {
-  .bar { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+  .bar { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
   .bar span { grid-area: 1 / 1 / 2 / -1; }
   .bar #reset { grid-column: auto; justify-self: stretch; }
   .bar button { padding: 5px 4px; }
