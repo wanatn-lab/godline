@@ -1,7 +1,7 @@
 const TRACKS = {
-  abc: 'audio/giggles-stomp.wav',
-  rail: 'audio/sunny-tram.wav',
-  battle: 'audio/monster-chalk.wav',
+  abc: 'audio/giggles-stomp.m4a',
+  rail: 'audio/sunny-tram.m4a',
+  battle: 'audio/monster-chalk.m4a',
 };
 
 export class BackgroundMusic {

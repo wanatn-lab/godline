@@ -6,7 +6,7 @@ import {loadProgress,saveProgress,browserStorage} from './progress.mjs';
 import {fitSprite,pointOnRoute,animationProgress} from './motion.mjs';
 import {routes} from './rail.mjs';
 import {garden,drawTower,towerSize} from './abc-art.mjs';
-import {BackgroundMusic} from './music.mjs';
+import {BackgroundMusic} from './music.mjs?v=2';
 import {SoundEffects} from './sfx.mjs';
 const $=id=>document.getElementById(id), c=$('canvas'), screen=c.getContext('2d'), menu=$('menu'), game=$('game'), msg=$('message');
 const stage=document.createElement('canvas');
@@ -27,7 +27,7 @@ function present(){
     scene.drawImage(stage,sceneCrop.x,sceneCrop.y,sceneCrop.w,sceneCrop.h,0,0,sceneCrop.w,sceneCrop.h);
   }
 }
-const asset=name=>'assets/'+name;
+const asset=name=>'assets/'+name.replace(/\.png$/,'.webp');
 const names=['monster.png','monster_bird.png','monster_dragon.png','monster_stone.png','monster_gorilla.png','monster_emerald.png','monster_violet.png','monster_abyss.png','monster_lava.png','monster_tidal.png','monster_crystal.png'];
 const scenes=['rail_mine.png','rail_woodland.png','rail_desert.png','rail_park.png','rail_volcano.png','rail_ruins.png'];
 const cache=new Map();function img(name){if(!cache.has(name)){let i=new Image();i.src=asset(name);cache.set(name,i)}return cache.get(name)}
@@ -232,7 +232,13 @@ function railSounds(){
  if(second!==soundTick){soundTick=second;if(second>=80&&second<90)sfx.play('timer_tick',.17);}
  if(state.seconds%6>=4.08&&chase!==soundChase){soundChase=chase;sfx.play('chase_blast',.23);}
 }
+let lastPaint=0,needsPaint=true;
+window.addEventListener('resize',()=>{needsPaint=true;lastPaint=0});
 function render(t){
+ if(document.hidden){last=0;requestAnimationFrame(render);return;}
+ if(state&&paused&&!needsPaint){last=0;requestAnimationFrame(render);return;}
+ if(state&&activePointer===null&&t-lastPaint<32){requestAnimationFrame(render);return;}
+ lastPaint=t;
  if(!state){last=0;requestAnimationFrame(render);return;}
  const dt=last&&!document.hidden?Math.min((t-last)/1000,.1):0;last=t;if(!document.hidden&&!paused){sceneClock+=dt;if(anim){const before=anim.elapsed;anim.elapsed+=dt;animationSounds(before,anim.elapsed);if(anim.elapsed>=anim.duration){const kind=anim.kind;anim=null;$('reset').disabled=false;if(kind==='success')success();else if(kind==='mistake')retryABC();else finishCounter();syncRailSound();}}else{if(state.mode==='abc'){const pos=trace.position(),k=Math.min(1,dt*9);walker[0]+=(pos[0]-34-walker[0])*k;walker[1]+=(pos[1]+64-walker[1])*k}if(state.mode==='rail'){state.seconds=(state.seconds||0)+dt;railSounds();}if(state.mode==='battle'&&offSince&&t-offSince>=1200)failBattle();if(state.mode==='rail'&&state.seconds>=90){state.seconds=0;state.stroke=0;state.done=[];state.partial=0;loadLetter();save();overlay('ลองอีกครั้งนะ','รถรางพร้อมออกเดินทางอีกครั้ง','เริ่มใหม่',()=>{})}}}
  ctx.clearRect(0,0,1280,800);
@@ -253,6 +259,7 @@ function render(t){
  guideMonster();
  drawStart();
  present();
+ needsPaint=false;
  requestAnimationFrame(render);
 }
 
