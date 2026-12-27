@@ -1,5 +1,5 @@
 import {pipeLayout,traySlot,canvasPoint} from './pipe-view.mjs';
-import {OnlineRun,showLeaderboard} from './leaderboard.mjs';
+import {OnlineRun,showLeaderboard} from './leaderboard.mjs?v=2';
 import {leaderboardEndpoint} from './leaderboard-config.mjs';
 let onlineRun=null;
 import {openings,pathFor} from './pipe-logic.mjs';

@@ -1,1 +1,62 @@
-.online-dialog{font-family:system-ui,sans-serif;color:#304753;border:3px solid #81c7e9;border-radius:22px;max-width:min(92vw,480px);max-height:88dvh;padding:24px;background:#fffdf5}.online-dialog::backdrop{background:#18312e99}.online-dialog h2{color:#176b91}.online-dialog input{display:block;width:100%;font:inherit;padding:12px;margin:10px 0;border:2px solid #adc7c8;border-radius:12px}.online-dialog button{font:inherit;border:0;border-radius:12px;background:#176b91;color:white;padding:12px 16px;margin:5px 0;cursor:pointer}.online-dialog button:disabled{opacity:.55}.online-dialog ol{padding-left:28px;max-height:230px;overflow:auto}.online-dialog li{padding:8px 0;border-bottom:1px solid #dde9e9}.online-dialog label{display:block}.online-dialog button:focus-visible{outline:3px solid #f5aa42}
+.online-dialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 24px), 420px);
+  max-height: min(90dvh, 650px);
+  overflow: auto;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid #e8dbc4;
+  border-radius: 24px;
+  background: #fffdfa;
+  color: #372445;
+  font-family: system-ui, sans-serif;
+  box-shadow: 0 18px 55px #251a3944;
+}
+.online-dialog *, .online-dialog *::before { box-sizing: border-box; }
+.online-dialog::backdrop { background: #251a3977; }
+.online-dialog h2 { margin: 0; text-align: center; font-size: clamp(1.4rem, 5vw, 2rem); }
+.online-dialog .result-time {
+  margin: 12px 0 18px;
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: #eee6f9;
+  color: #4d346e;
+  text-align: center;
+  font-size: clamp(1.25rem, 5vw, 1.8rem);
+  font-weight: 800;
+}
+.online-dialog label { display: block; font-weight: 700; }
+.online-dialog input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 6px 0;
+  padding: 10px 12px;
+  border: 1px solid #b6a5c6;
+  border-radius: 12px;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.online-dialog small { color: #63526c; }
+.online-dialog button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 13px;
+  padding: 10px 14px;
+  background: #583982;
+  color: white;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+.online-dialog button:disabled { opacity: .6; cursor: default; }
+.online-dialog .result-close { background: #f4ede1; color: #513e5d; }
+.online-dialog [role="status"]:empty { display: none; }
+.online-dialog [role="status"] { margin: 10px 0; color: #51406a; }
+.online-dialog details { margin-top: 12px; border-top: 1px solid #e8dbc4; }
+.online-dialog summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-weight: 700; }
+.online-dialog ol { margin: 0; padding-left: 26px; max-height: 150px; overflow: auto; }
+.online-dialog li { padding: 6px 0; overflow-wrap: anywhere; }
+.online-dialog :focus-visible { outline: 3px solid #9568c0; outline-offset: 2px; }

@@ -1,4 +1,4 @@
-import {OnlineRun,showLeaderboard} from './leaderboard.mjs';
+import {OnlineRun,showLeaderboard} from './leaderboard.mjs?v=2';
 import {leaderboardEndpoint} from './leaderboard-config.mjs';
 let onlineRun=null;
 import {TraceStroke} from './tracing.mjs';
