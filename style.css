@@ -163,3 +163,40 @@ a.pipe-card{color:inherit;text-decoration:none}
 .bar{flex-wrap:wrap;min-width:0}.bar button{flex-shrink:0}.bar span{min-width:0}
 @media(max-width:650px) and (orientation:portrait){.bar button{white-space:normal!important;line-height:1.2;min-width:0;font-size:.76rem}.bar #reset{font-size:.72rem}}
 @media(orientation:landscape) and (max-height:500px){.bar{gap:4px}.bar button{font-size:.78rem;padding-inline:8px}.bar span{font-size:.95rem}}
+
+/* Game picker */
+#menu h1 { color: #372445; text-align: center; margin-bottom: 24px; }
+#menu .mode-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid #e8dbc4;
+  border-radius: 22px;
+  background: #fffdfa;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #e5d1ad, 0 10px 24px #4e302010;
+}
+#menu .card-art { height: auto; aspect-ratio: 16 / 10; align-items: center; }
+#menu .card-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+#menu .card-copy small { margin: 0 0 8px; }
+#menu .play-label {
+  margin-top: auto;
+  border-radius: 999px;
+  padding: 7px 13px;
+  background: #eee6f9;
+  color: #4d346e;
+  font-size: .86rem;
+}
+#menu .pipe-art {
+  background: linear-gradient(#24451d18, #24451d48), url("pipe-assets/garden_workbench.webp") center / cover, #379047;
+}
+#menu .pipe-art img:first-child { width: 44%; height: 85%; }
+#menu .pipe-art img:last-child { width: 44%; height: 66%; align-self: end; }
+#menu .mode-card:focus-visible { outline: 3px solid #215e9a; outline-offset: 3px; }
+#menu > p { text-align: center; }
+@media (max-width: 650px) {
+  #menu .choices:not(:has(#r1)) { grid-template-columns: 1fr; }
+  #menu .mode-card { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); grid-template-rows: 1fr; }
+  #menu .card-art { aspect-ratio: auto; min-height: 132px; }
+  #menu .card-copy { align-self: stretch; justify-content: center; }
+  #menu .play-label { margin-top: 0; }
+}
