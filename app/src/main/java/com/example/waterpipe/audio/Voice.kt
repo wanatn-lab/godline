@@ -41,6 +41,22 @@ class Voice(context: Context) {
         } catch (_: Throwable) { }
     }
 
+    /** Queue the completed number twice; false means speech is unavailable or disabled. */
+    fun speakThaiTwice(text: String): Boolean {
+        if (!thReady) refresh()
+        if (!enabled || !thReady) return false
+        return try {
+            val engine = tts ?: return false
+            engine.setLanguage(thai)
+            engine.setSpeechRate(0.85f)
+            if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "number-first") != TextToSpeech.SUCCESS) return false
+            engine.playSilentUtterance(350L, TextToSpeech.QUEUE_ADD, "number-pause")
+            engine.speak(text, TextToSpeech.QUEUE_ADD, null, "number-second") == TextToSpeech.SUCCESS
+        } catch (_: Throwable) { false }
+    }
+
+    fun isSpeaking(): Boolean = try { tts?.isSpeaking == true } catch (_: Throwable) { false }
+
     /** Read the letter name twice, with a short pause between repetitions. */
     fun speakEnglish(text: String) {
         if (!enabled || !enReady) return

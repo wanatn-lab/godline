@@ -48,7 +48,7 @@ private const val TOTAL_MS = 7000
 fun FruitRevealScreen(form: MonsterKind, isNew: Boolean, playSfx: (SfxKind) -> Unit, onNext: () -> Unit) {
     val anim = rememberAnimationsEnabled()
     val t = remember { Animatable(if (anim) 0f else 1f) }
-    val order = remember(form) { (MonsterKind.values().toList().shuffled() + MonsterKind.values().toList().shuffled()).take(15) + form }
+    val order = remember(form) { (com.example.waterpipe.ui.art.legacyRewardPool.shuffled() + com.example.waterpipe.ui.art.legacyRewardPool.shuffled()).take(15) + form }
     LaunchedEffect(Unit) {
         if (anim) {
             playSfx(SfxKind.Bloom)

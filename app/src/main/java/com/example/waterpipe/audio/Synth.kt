@@ -114,6 +114,7 @@ object Synth {
         SfxKind.Tick -> normalise(sweep(1300.0, 1300.0, 0.035, 90.0), 0.4)
         SfxKind.Footstep -> normalise(sweep(115.0, 55.0, 0.16, 24.0), 0.55)
         SfxKind.RailCart -> normalise(concat(sweep(460.0, 260.0, 0.07, 35.0), sweep(390.0, 220.0, 0.09, 30.0)), 0.35)
+        SfxKind.RailClock -> normalise(sweep(680.0, 520.0, 0.08, 30.0), 0.25)
         SfxKind.Invalid -> normalise(concat(sweep(330.0, 330.0, 0.09, 14.0), sweep(262.0, 262.0, 0.13, 12.0)), 0.4)
         SfxKind.Water -> normalise(sweep(300.0, 700.0, 0.3, 8.0), 0.45)
         SfxKind.Bloom -> normalise(chime(intArrayOf(72, 76, 79, 84, 88), 0.09), 0.6)
@@ -130,6 +131,9 @@ object Synth {
         SfxKind.Tide -> normalise(tideSound(), 0.95)
         SfxKind.Slash -> normalise(slashSound(), 0.9)
         SfxKind.Roar -> normalise(sweep(160.0, 85.0, 0.35, 5.0), 0.8)
+        SfxKind.Hit -> normalise(sweep(220.0, 90.0, 0.14, 18.0), 0.5)
+        SfxKind.Win -> normalise(concat(concat(sweep(523.0, 523.0, 0.12, 9.0), sweep(659.0, 659.0, 0.12, 9.0)), sweep(784.0, 1047.0, 0.2, 6.0)), 0.55)
+        SfxKind.Lose -> normalise(concat(sweep(392.0, 330.0, 0.15, 10.0), sweep(330.0, 262.0, 0.2, 8.0)), 0.4)
     }
 
     private fun sweep(f0: Double, f1: Double, seconds: Double, decay: Double): DoubleArray {

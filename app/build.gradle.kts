@@ -29,6 +29,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".kaijupreview"
+            versionNameSuffix = "-preview"
+        }
         release {
             signingConfig = signingConfigs.getByName("thai")
             isMinifyEnabled = false

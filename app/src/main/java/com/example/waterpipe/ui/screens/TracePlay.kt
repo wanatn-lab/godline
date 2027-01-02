@@ -148,8 +148,10 @@ fun TracePlayScreen(
     speak: (String) -> Unit = {},
     streak: Int = 1,
     onFailed: () -> Unit = {},
-    /** null = Nava the hero; otherwise the monster form won from the mystery fruit. */
-    form: MonsterKind? = null,
+    /** Use the original kaiju unless an existing word-round form is selected. */
+    form: MonsterKind? = MonsterKind.Main,
+    /** Number practice lets the child finish after a mistake and offers spoken guidance. */
+    gentle: Boolean = false,
 ) {
     val helpers = remember(letter.id, streak, form) { pickHelpers(letter.id, helperCount(streak), form) }
     val tint = form?.tint ?: HeroTint
@@ -166,6 +168,10 @@ fun TracePlayScreen(
     var walker by remember(letter.id) { mutableStateOf(penFeet(LetterState.start(letter, difficulty).cur.position)) }
     var launch by remember(letter.id) { mutableStateOf(Offset(HOME_X, GROUND)) }
     var walkLeft by remember(letter.id) { mutableStateOf(false) }
+
+    LaunchedEffect(letter.id, gentle) {
+        if (gentle) speak(letter.speech)
+    }
 
     LaunchedEffect(letter.id, anim) {
         if (!anim) return@LaunchedEffect
@@ -227,7 +233,7 @@ fun TracePlayScreen(
     LaunchedEffect(st.finished) {
         if (!st.finished) return@LaunchedEffect
         launch = if (anim) walker else penFeet(st.cur.position)
-        if (st.clean) {
+        if (st.clean || gentle) {
             phase = 1
             playSfx(SfxKind.Bloom)
             speak(letter.speech)
@@ -283,7 +289,7 @@ fun TracePlayScreen(
                     if (phase != 0 || st.finished) return@awaitEachGesture
                     showHint = false
                     st = st.down((down.position / d).toPt())
-                    if (!st.cur.active) { playSfx(SfxKind.Invalid); return@awaitEachGesture }
+                    if (!st.cur.active) { if (!gentle) playSfx(SfxKind.Invalid); return@awaitEachGesture }
                     playSfx(SfxKind.Pick)
                     val strokeAtDown = st.stroke
                     while (true) {
@@ -298,7 +304,7 @@ fun TracePlayScreen(
                             particles.emit(q.x + Random.nextFloat() * 14f - 7f, q.y + Random.nextFloat() * 14f - 7f, Random.nextFloat() * 40f - 20f, Random.nextFloat() * -50f, 0.6f, 7f,
                                 if (Random.nextBoolean()) Color(0xFF8FD3FF) else Color(0xFFFFE680), 1, 0f)
                         }
-                        if (st.mistakes > mistakesBefore) playSfx(SfxKind.Warn)
+                        if (!gentle && st.mistakes > mistakesBefore) playSfx(SfxKind.Warn)
                         change.consume()
                         if (st.stroke != strokeAtDown || st.finished) { if (!st.finished) playSfx(SfxKind.Place); break }
                     }
@@ -309,8 +315,8 @@ fun TracePlayScreen(
             scale(density, Offset.Zero) {
                 frame // read so the canvas redraws every frame
                 val cc = outcome.value
-                val shake = if (anim && phase == 1 && cc > 0.34f && cc < 0.9f) kotlin.math.sin(clock * 80f) * 4f else 0f
-                translate(shake, -shake) { drawScene(st, showHint, phase, cc, pulse, clock, particles, anim, if (anim) walker else penFeet(st.cur.position), launch, walkLeft, bld, helpers, form, tint) }
+                val shake = if (anim && !gentle && phase == 1 && cc > 0.34f && cc < 0.9f) kotlin.math.sin(clock * 80f) * 4f else 0f
+                translate(shake, -shake) { drawScene(st, showHint, phase, cc, pulse, clock, particles, anim, if (anim) walker else penFeet(st.cur.position), launch, walkLeft, bld, helpers, form, tint, showMistakes = !gentle) }
             }
         }
 
@@ -321,8 +327,10 @@ fun TracePlayScreen(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(letter.label, color = C.TextBrown, fontSize = if (letter.label.length > 7) 34.sp else 48.sp, fontWeight = FontWeight.Bold, maxLines = 1)
-                Spacer(Modifier.width(14.dp))
-                IconView(if (alreadyDone) IconKind.Star else IconKind.StarEmpty, 52.dp)
+                if (!gentle) {
+                    Spacer(Modifier.width(14.dp))
+                    IconView(if (alreadyDone) IconKind.Star else IconKind.StarEmpty, 52.dp)
+                }
             }
         }
         Chunky(156f, 96f, Tone.Primary, onClick = { if (phase == 0) showHint = true },
@@ -337,6 +345,10 @@ fun TracePlayScreen(
             if (soundOn) IconKind.SoundOn else IconKind.SoundOff, stringResource(R.string.sound_toggle), onToggleSound,
             Modifier.at(1136, 40, 96, 104),
         )
+        if (gentle) {
+            RoundIconButton(IconKind.SoundOn, "ฟังชื่อเลข", { speak(letter.speech) },
+                Modifier.at(48, 612, 96, 104), tone = Tone.Secondary)
+        }
         RoundIconButton(IconKind.Reset, stringResource(R.string.reset_desc), {
             if (phase == 0) { st = st.reset(); showHint = false; particles.clear() }
         }, Modifier.at(1136, 612, 96, 104), tone = Tone.Secondary)
@@ -370,6 +382,7 @@ private fun DrawScope.drawScene(
     helpers: List<com.example.waterpipe.ui.art.MonsterKind>,
     form: MonsterKind?,
     tint: Color,
+    showMistakes: Boolean,
 ) {
     val letter = st.letter
     // ground strip
@@ -451,7 +464,7 @@ private fun DrawScope.drawScene(
     }
 
     // mistakes so far: small red dots (no penalty to the star count shown elsewhere)
-    repeat(minOf(st.mistakes, 6)) { drawCircle(Color(0xFFE5484D), 9f, Offset(330f + it * 28f, 165f)) }
+    if (showMistakes) repeat(minOf(st.mistakes, 6)) { drawCircle(Color(0xFFE5484D), 9f, Offset(330f + it * 28f, 165f)) }
 
     // monster: walks beside the pen while writing, then wrecks the building or walks away
     val mf = monsterFeet(phase, c, if (phase == 0) walker else launch)

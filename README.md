@@ -61,3 +61,10 @@
 - Word practice has two random-chapter buttons (this theme / all themes): 5 different words per chapter, shuffled each time; recent chapters' words are avoided (`WordRounds`).
 - All 5 words clean in a chapter -> mystery fruit -> slot-machine reveal -> the hero turns into a random monster (rarer kinds less likely, `rarityWeight`) for the next chapter. Any mistake -> round-end screen, no fruit.
 - Unlocked forms are saved (`forms_unlocked`); "reset progress" clears them.
+
+## ฝึกเขียนตัวเลข 1–20
+
+เลือก “ตัวเลข 1–20” จากหน้าแรก เด็กเลือกเลขที่ต้องการ ลากตามเส้นทีละหลัก และแตะปุ่มลำโพงเพื่อฟังชื่อเลขภาษาไทยซ้ำได้ การอ่านใช้เสียงภาษาไทยของอุปกรณ์ หากไม่มีเสียงไทย หน้ารายการเลขจะแสดงทางไปตั้งค่าเสียง ความคืบหน้าเก็บแยกในเครื่องผ่าน DataStore (`number_completed`) การล้างความคืบหน้าทั้งหมดจะล้างหมวดนี้ด้วย
+
+### Online completion results
+The web game now records optional nickname/time results through a dedicated Supabase Edge Function. Gameplay progress remains local. See `web/backend/README.md` for timing rules, staging/production isolation, verification and disable instructions. The results page is `rankings.html` and the original QR URL remains valid. Server credentials are never embedded in the browser.

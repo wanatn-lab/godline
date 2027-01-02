@@ -3,6 +3,7 @@ package com.example.waterpipe.audio
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.util.Log
 
 /** Short sound effects synthesized locally by [Synth]; no audio assets, safe to call when sound is off. */
 class Sfx {
@@ -25,7 +26,8 @@ class Sfx {
                 .setBufferSizeInBytes(samples.size * 2)
                 .build()
             if (t.state != AudioTrack.STATE_INITIALIZED || t.write(samples, 0, samples.size) != samples.size) { t.release(); null } else t
-        } catch (_: Throwable) {
+        } catch (error: Exception) {
+            Log.e("GodLineSfx", "Unable to prepare effect $kind", error)
             null
         }
     }
@@ -35,11 +37,14 @@ class Sfx {
         if (!enabled) return
         try {
             val t = trackFor(kind) ?: return
-            t.stop()
-            t.reloadStaticData()
+            if (t.playState != AudioTrack.PLAYSTATE_STOPPED) t.stop()
+            if (t.reloadStaticData() != AudioTrack.SUCCESS) {
+                Log.e("GodLineSfx", "Unable to rewind effect $kind")
+                return
+            }
             t.setVolume(volume.coerceIn(0f, 1f))
             t.play()
-        } catch (_: Throwable) { }
+        } catch (error: Exception) { Log.e("GodLineSfx", "Unable to play effect $kind", error) }
     }
 
     @Synchronized

@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.imageResource
@@ -52,6 +53,8 @@ import com.example.waterpipe.ui.art.IconKind
 import com.example.waterpipe.ui.art.MonsterKind
 import com.example.waterpipe.ui.art.MonsterPose
 import com.example.waterpipe.ui.art.drawKind
+import com.example.waterpipe.ui.art.drawAttack
+import com.example.waterpipe.ui.art.kindMouth
 import com.example.waterpipe.ui.components.ChunkyButton
 import com.example.waterpipe.ui.components.DesignBox
 import com.example.waterpipe.ui.components.RoundIconButton
@@ -59,6 +62,7 @@ import com.example.waterpipe.ui.components.Tone
 import com.example.waterpipe.ui.components.at
 import com.example.waterpipe.ui.theme.C
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
@@ -69,17 +73,19 @@ private val railMonsters = listOf(MonsterKind.Main, MonsterKind.Tidal, MonsterKi
 private fun Pt.offset() = Offset(x, y)
 private fun Offset.point() = Pt(x, y)
 
-/** The journey is local and bounded: one shuffled set of twenty numbers, with a checkpoint. */
+/** The journey is local and bounded, with a checkpoint. */
 @Composable
 fun RailGameScreen(
     difficulty: TraceDifficulty, voiceOn: Boolean, effectsOn: Boolean, voiceAvailable: Boolean,
-    speak: (String) -> Unit, toggleVoice: () -> Unit, toggleEffects: () -> Unit, playSfx: (SfxKind) -> Unit, stopEffects: () -> Unit,
+    speakTwice: (String) -> Boolean, speechPlaying: () -> Boolean, stopSpeech: () -> Unit,
+    toggleVoice: () -> Unit, toggleEffects: () -> Unit, playSfx: (SfxKind) -> Unit, stopEffects: () -> Unit,
     onCompleteNumber: (Int) -> Unit, onBack: () -> Unit, onChooseNumber: () -> Unit, onVoiceSettings: () -> Unit,
 ) {
     val ctx = LocalContext.current
     val store = remember { RailStore(ctx, MonsterKind.entries.map { it.name }.toSet()) }
     var round by remember { mutableStateOf(store.load()) }
     val cart = ImageBitmap.imageResource(R.drawable.rail_cart_child)
+    val cave = ImageBitmap.imageResource(R.drawable.rail_tunnel)
     val active = round
     if (active == null || active.finished) {
         DesignBox {
@@ -87,19 +93,23 @@ fun RailGameScreen(
             Text(if (active?.finished == true) "ถึงปลายทางแล้ว!" else "รถรางหนีไคจู",
                 color = C.TextBrown, fontSize = 60.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
                 modifier = Modifier.at(200, 150, 880, 90))
-            Text(if (active?.finished == true) "เขียนครบ 20 ตัวแล้ว พักสายตาก่อนนะ" else "เขียนเลข 1–20 พารถไปตามราง",
+            Text(if (active?.finished == true) "เขียนครบชุดแล้ว พักสายตาก่อนนะ" else "เลือกชุดตัวเลข แล้วพารถหนีไคจู",
                 color = C.Ink, fontSize = 34.sp, textAlign = TextAlign.Center, modifier = Modifier.at(200, 260, 880, 70))
-            ChunkyButton(if (active == null) "เริ่มเดินทาง" else "เริ่มรอบใหม่", {
-                val next = RailRound.create(railMonsters.map { it.name })
+            ChunkyButton("เลข 1–10", {
+                val next = RailRound.create(railMonsters.map { it.name }, 1..10)
                 store.save(next); round = next
-            }, 420f, 110f, Tone.Primary, Modifier.at(430, 390, 420, 118), fontSize = 44)
+            }, 330f, 110f, Tone.Primary, Modifier.at(285, 390, 330, 118), fontSize = 40)
+            ChunkyButton("เลข 11–20", {
+                val next = RailRound.create(railMonsters.map { it.name }, 11..20)
+                store.save(next); round = next
+            }, 330f, 110f, Tone.Primary, Modifier.at(665, 390, 330, 118), fontSize = 40)
             ChunkyButton("เลือกฝึกเลขเอง", onChooseNumber, 340f, 90f, Tone.Secondary,
                 Modifier.at(470, 540, 340, 98), fontSize = 30)
         }
     } else {
         val scene = ImageBitmap.imageResource(sceneImages[active.scene])
         key(active.index) {
-            RailStage(active, store, scene, cart, difficulty, voiceOn, effectsOn, voiceAvailable, speak, toggleVoice, toggleEffects,
+            RailStage(active, store, scene, cart, cave, difficulty, voiceOn, effectsOn, voiceAvailable, speakTwice, speechPlaying, stopSpeech, toggleVoice, toggleEffects,
                 playSfx, stopEffects, onCompleteNumber, onBack, onVoiceSettings) { next -> round = next }
         }
     }
@@ -107,9 +117,10 @@ fun RailGameScreen(
 
 @Composable
 private fun RailStage(
-    round: RailRound, store: RailStore, background: ImageBitmap, cart: ImageBitmap,
+    round: RailRound, store: RailStore, background: ImageBitmap, cart: ImageBitmap, cave: ImageBitmap,
     difficulty: TraceDifficulty, voiceOn: Boolean, effectsOn: Boolean, voiceAvailable: Boolean,
-    speak: (String) -> Unit, toggleVoice: () -> Unit, toggleEffects: () -> Unit, playSfx: (SfxKind) -> Unit, stopEffects: () -> Unit,
+    speakTwice: (String) -> Boolean, speechPlaying: () -> Boolean, stopSpeech: () -> Unit,
+    toggleVoice: () -> Unit, toggleEffects: () -> Unit, playSfx: (SfxKind) -> Unit, stopEffects: () -> Unit,
     onCompleteNumber: (Int) -> Unit, onBack: () -> Unit, onVoiceSettings: () -> Unit, onAdvance: (RailRound) -> Unit,
 ) {
     val number = requireNotNull(round.number)
@@ -128,21 +139,32 @@ private fun RailStage(
     var lastCartSound by remember(number) { mutableStateOf(0L) }
     var wasCaught by remember(number) { mutableStateOf(round.caught) }
     var frame by remember { mutableIntStateOf(0) }
+    var escape by remember(number) { mutableFloatStateOf(0f) }
+    var intro by remember(number) { mutableFloatStateOf(0f) }
+    var fadeOut by remember(number) { mutableFloatStateOf(0f) }
+    var savedNext by remember(number) { mutableStateOf<RailRound?>(null) }
     val monster = MonsterKind.valueOf(round.monster)
     fun snapshot() = round.copy(stroke = st.stroke, progress = st.cur.progress,
         elapsedSeconds = elapsed.coerceIn(0f, RailRound.CATCH_SECONDS), caught = caught)
     fun checkpoint() { if (keepCheckpoint && !st.finished) store.save(snapshot()) }
 
     DisposableEffect(Unit) {
-        onDispose { checkpoint(); stopEffects() }
+        onDispose { checkpoint(); stopEffects(); stopSpeech() }
     }
     LifecycleResumeEffect(Unit) {
         foreground = true
-        onPauseOrDispose { foreground = false; checkpoint(); stopEffects() }
+        onPauseOrDispose { foreground = false; checkpoint(); stopEffects(); stopSpeech() }
     }
-    LaunchedEffect(number) { speak(letter.speech) }
-    LaunchedEffect(paused, foreground, caught, st.finished) {
-        if (paused || !foreground || caught || st.finished) return@LaunchedEffect
+    LaunchedEffect(foreground) {
+        if (!foreground) return@LaunchedEffect
+        var last = 0L
+        while (intro < 1f) withFrameNanos { now ->
+            if (last != 0L) intro = (intro + ((now - last) / 600_000_000f).coerceAtMost(.15f)).coerceAtMost(1f)
+            last = now
+        }
+    }
+    LaunchedEffect(paused, foreground, caught, st.finished, intro == 1f) {
+        if (paused || !foreground || caught || st.finished || intro < 1f) return@LaunchedEffect
         var last = 0L
         while (true) withFrameNanos { now ->
             if (last != 0L) elapsed = (elapsed + ((now - last) / 1_000_000_000f).coerceAtMost(.05f))
@@ -158,24 +180,53 @@ private fun RailStage(
     }
     LaunchedEffect(paused, foreground, caught, st.finished) {
         if (paused || !foreground || caught || st.finished) return@LaunchedEffect
-        while (true) { delay(2000); playSfx(SfxKind.Footstep) }
+        while (true) { delay(1400); playSfx(SfxKind.Footstep) }
+    }
+    LaunchedEffect(paused, foreground, caught, st.finished) {
+        if (paused || !foreground || caught || st.finished) return@LaunchedEffect
+        while (true) { delay(2000); playSfx(SfxKind.RailClock) }
+    }
+    LaunchedEffect(paused, foreground, caught, st.finished) {
+        if (paused || !foreground || caught || st.finished) return@LaunchedEffect
+        delay((((4.08f - elapsed % 6f + 6f) % 6f) * 1000f).toLong())
+        while (true) { playSfx(monster.sfx); delay(6000) }
     }
     LaunchedEffect(st.finished) {
         if (!st.finished) return@LaunchedEffect
-        onCompleteNumber(number)
-        val next = round.advance()
-        store.save(next)
-        keepCheckpoint = false
-        speak(letter.speech)
-        delay(1300)
+        if (savedNext == null) round.advance(railMonsters.map { it.name }).also {
+            onCompleteNumber(number); store.save(it); keepCheckpoint = false; savedNext = it; playSfx(SfxKind.Bloom)
+        }
+    }
+    LaunchedEffect(st.finished, foreground, savedNext) {
+        val next = savedNext ?: return@LaunchedEffect
+        if (!st.finished || !foreground) return@LaunchedEffect
+        val queuedSpeech = speakTwice(letter.speech)
+        var last = 0L
+        while (escape < 1f) withFrameNanos { now ->
+            if (last != 0L) escape = (escape + ((now - last) / 2_500_000_000f).coerceAtMost(.04f)).coerceAtMost(1f)
+            last = now
+        }
+        if (queuedSpeech) withTimeoutOrNull(12_000L) {
+            delay(200)
+            while (speechPlaying()) delay(100)
+        }
+        last = 0L
+        while (fadeOut < 1f) withFrameNanos { now ->
+            if (last != 0L) fadeOut = (fadeOut + ((now - last) / 800_000_000f).coerceAtMost(.10f)).coerceAtMost(1f)
+            last = now
+        }
         onAdvance(next)
+    }
+    LaunchedEffect(st.finished, foreground) {
+        if (!st.finished || !foreground) return@LaunchedEffect
+        while (escape < 1f) { playSfx(SfxKind.RailCart); delay(500) }
     }
 
     DesignBox {
         Canvas(Modifier.at(0, 0, 1280, 800).pointerInput(number, paused, caught) {
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
-                if (paused || !foreground || caught || st.finished) return@awaitEachGesture
+                if (paused || !foreground || intro < 1f || caught || st.finished) return@awaitEachGesture
                 st = st.down((down.position / density).point())
                 if (!st.cur.active) return@awaitEachGesture
                 showHint = false
@@ -187,7 +238,7 @@ private fun RailStage(
                     val oldFraction = st.fraction
                     st = st.move((change.position / density).point())
                     val now = android.os.SystemClock.elapsedRealtime()
-                    if (st.fraction > oldFraction && elapsed >= 1.3f && now - lastCartSound >= 450L) {
+                    if (st.fraction > oldFraction && now - lastCartSound >= 450L) {
                         playSfx(SfxKind.RailCart); lastCartSound = now
                     }
                     change.consume()
@@ -199,12 +250,14 @@ private fun RailStage(
         }) {
             scale(density, Offset.Zero) {
                 frame
-                drawRailBoard(background, cart, monster, round, st.fraction, elapsed, caught)
+                drawRailBoard(background, cart, cave, monster, round.track, st.fraction, elapsed, caught, escape, st.finished, paused || !foreground)
                 drawWritingPanel(letter, st, showHint)
+                val fade = if (st.finished) fadeOut else 1f - intro
+                if (fade > 0f) drawRect(Color(0xFFFFF5DB).copy(alpha = fade), size = Size(1280f, 800f))
             }
         }
         RoundIconButton(IconKind.Back, "กลับและบันทึก", onBack, Modifier.at(20, 20, 90, 96))
-        Text("${round.index + 1} / 20", color = C.TextBrown, fontSize = 30.sp, fontWeight = FontWeight.Bold,
+        Text("${round.index + 1} / ${round.numbers.size}", color = C.TextBrown, fontSize = 30.sp, fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center, modifier = Modifier.at(150, 40, 150, 50))
         RoundIconButton(if (voiceOn) IconKind.SoundOn else IconKind.SoundOff, "เปิดหรือปิดเสียงอ่าน", toggleVoice,
             Modifier.at(1165, 20, 90, 96))
@@ -213,10 +266,8 @@ private fun RailStage(
         ChunkyButton(if (paused) "เล่นต่อ" else "พัก", {
             if (!st.finished && !caught) { paused = !paused; if (paused) stopEffects(); checkpoint() }
         }, 125f, 70f, Tone.Secondary, Modifier.at(1000, 30, 125, 78), fontSize = 25)
-        ChunkyButton("ฟังเลข", { speak(letter.speech) }, 145f, 78f, Tone.Secondary,
-            Modifier.at(30, 685, 145, 86), fontSize = 26, icon = IconKind.SoundOn)
         ChunkyButton("ใบ้", { showHint = true }, 130f, 78f, Tone.Secondary,
-            Modifier.at(190, 685, 130, 86), fontSize = 27, icon = IconKind.Bulb)
+            Modifier.at(30, 685, 130, 86), fontSize = 27, icon = IconKind.Bulb)
         Text("บันทึกเมื่อยกนิ้ว", color = C.TextBrown, fontSize = 20.sp, modifier = Modifier.at(330, 705, 200, 35))
         if (!voiceAvailable) {
             ChunkyButton("ตั้งค่าเสียงไทย", onVoiceSettings, 240f, 58f, Tone.Secondary,
@@ -230,6 +281,8 @@ private fun RailStage(
                 caught = false; elapsed = 0f; checkpoint()
             }, 180f, 74f, Tone.Primary, Modifier.at(820, 710, 180, 82), fontSize = 28)
         }
+        if (st.finished) Text("หนีสำเร็จ!", color = C.TextBrown, fontSize = 30.sp, fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center, modifier = Modifier.at(540, 665, 650, 45))
     }
 }
 
@@ -261,11 +314,11 @@ private fun DrawScope.drawWritingPanel(letter: Letter, st: LetterState, hint: Bo
     }
 }
 
-private fun DrawScope.drawRailBoard(background: ImageBitmap, cart: ImageBitmap, monster: MonsterKind,
-    round: RailRound, fraction: Float, elapsed: Float, caught: Boolean) {
+private fun DrawScope.drawRailBoard(background: ImageBitmap, cart: ImageBitmap, cave: ImageBitmap, monster: MonsterKind,
+    track: Int, fraction: Float, elapsed: Float, caught: Boolean, escape: Float, finished: Boolean, stopped: Boolean) {
     drawImage(background, srcOffset = IntOffset.Zero, srcSize = IntSize(background.width, background.height),
         dstOffset = IntOffset(500, 120), dstSize = IntSize(750, 550), filterQuality = FilterQuality.Medium)
-    val path = RailTracks.all[round.track]
+    val path = RailTracks.all[track]
     val pts = path.points
     val base = Path().apply { moveTo(pts.first().x, pts.first().y); pts.drop(1).forEach { lineTo(it.x, it.y) } }
     drawPath(base, Color(0xFF70513E), style = Stroke(22f, cap = StrokeCap.Round))
@@ -286,16 +339,35 @@ private fun DrawScope.drawRailBoard(background: ImageBitmap, cart: ImageBitmap, 
     }
     drawPath(railA, Color(0xFFD8DDE0), style = Stroke(4f, cap = StrokeCap.Round))
     drawPath(railB, Color(0xFFD8DDE0), style = Stroke(4f, cap = StrokeCap.Round))
-    val trainProgress = (.14f + .82f * (round.index + fraction.coerceIn(0f, 1f)) / Numbers.COUNT).coerceIn(0f, 1f)
+    val exit = path.end.offset()
+    clipRect(500f, 120f, 1250f, 670f) {
+        drawImage(cave, IntOffset.Zero, IntSize(cave.width, cave.height),
+            IntOffset((exit.x - 90f).toInt(), (exit.y - 108f).toInt()), IntSize(180, 120), filterQuality = FilterQuality.High)
+    }
+    val writingProgress = .26f + .25f * fraction.coerceIn(0f, 1f)
+    val trainProgress = (writingProgress + if (finished) (1f - writingProgress) * (escape / .85f).coerceAtMost(1f) else 0f).coerceIn(0f, 1f)
     val gap = (.13f - .115f * elapsed / RailRound.CATCH_SECONDS).coerceAtLeast(.015f)
     val train = path.pointAt(path.length * trainProgress).offset()
-    val chase = path.pointAt(path.length * (trainProgress - gap).coerceAtLeast(0f)).offset()
-    val facing = path.pointAt((path.length * (trainProgress - gap) + 20f).coerceAtMost(path.length)).x >= chase.x
-    drawKind(monster, chase + Offset(0f, 14f), 100f, MonsterPose(scaleX = if (facing) 1f else -1f))
-    val size = 100f
+    val chaseProgress = (writingProgress - gap).coerceAtLeast(0f)
+    val chase = path.pointAt(path.length * chaseProgress).offset()
+    val facing = path.pointAt((path.length * chaseProgress + 20f).coerceAtMost(path.length)).x >= chase.x
+    val feet = chase + Offset(0f, 14f)
+    val pose = MonsterPose(scaleX = if (facing) 1f else -1f,
+        lift = if (stopped || caught || finished) 0f else -3f * kotlin.math.abs(sin(elapsed * 3f)))
+    drawKind(monster, feet, 100f, pose)
+    if (!finished && !caught) {
+        val attack = (elapsed % 6f) / 6f
+        if (attack > .68f) clipRect(500f, 120f, 1250f, 670f) {
+            drawAttack(monster, kindMouth(monster, feet, 100f, pose), train + Offset(0f, -35f), (attack - .68f) / .32f, elapsed)
+        }
+    }
+    // During the final approach, the cart recedes into the opening instead of stopping at the rail end.
+    val entering = if (finished) ((escape - .78f) / .22f).coerceIn(0f, 1f) else 0f
+    val size = 100f * (1f - .55f * entering)
     val w = size * cart.width / cart.height
-    drawImage(cart, IntOffset.Zero, IntSize(cart.width, cart.height), IntOffset((train.x - w / 2).toInt(), (train.y - size + 12).toInt()),
-        IntSize(w.toInt(), size.toInt()), filterQuality = FilterQuality.Medium)
+    val cartFeet = train + Offset(0f, 12f - 35f * entering)
+    drawImage(cart, IntOffset.Zero, IntSize(cart.width, cart.height), IntOffset((cartFeet.x - w / 2).toInt(), (cartFeet.y - size).toInt()),
+        IntSize(w.toInt(), size.toInt()), alpha = 1f - entering, filterQuality = FilterQuality.Medium)
     if (caught) {
         val effect = when (monster) {
             MonsterKind.Tidal -> Color(0x994ADDE7)

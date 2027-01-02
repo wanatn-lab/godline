@@ -43,14 +43,20 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val tracing: StateFlow<TracingProgress> = _tracing.asStateFlow()
     private val _words = MutableStateFlow(WordProgress())
     val words: StateFlow<WordProgress> = _words.asStateFlow()
+    private val _numbers = MutableStateFlow(com.example.waterpipe.domain.tracing.NumberProgress())
+    val numbers: StateFlow<com.example.waterpipe.domain.tracing.NumberProgress> = _numbers.asStateFlow()
     private val _loaded = MutableStateFlow(false)
     val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
+    private val _forms = MutableStateFlow<Set<String>>(emptySet())
+    /** Monster forms the hero has already become (by enum name). */
+    val forms: StateFlow<Set<String>> = _forms.asStateFlow()
 
     init {
         viewModelScope.launch {
-            store.progress.combine(store.tracing) { pipe, trace -> pipe to trace }.collect { (pipe, trace) ->
+            combine(store.progress, store.tracing, store.numbers) { pipe, trace, numbers -> Triple(pipe, trace, numbers) }.collect { (pipe, trace, numbers) ->
                 _progress.value = pipe
                 _tracing.value = trace
+                _numbers.value = numbers
                 apply(pipe)
                 _loaded.value = true
             }
@@ -61,10 +67,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { store.words.collect { _words.value = it } }
         viewModelScope.launch { store.forms.collect { _forms.value = it } }
     }
-
-    private val _forms = MutableStateFlow<Set<String>>(emptySet())
-    /** Monster forms the hero has already become (by enum name). */
-    val forms: StateFlow<Set<String>> = _forms.asStateFlow()
 
     /** The 5-word chapter in progress (null when a single word is opened from the list). */
     var round: RoundState? = null
@@ -96,7 +98,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Rolls the mystery fruit: rarer monsters are less likely. The result is kept for the next chapter. */
     fun rollForm(): MonsterKind {
-        val k = pickWeighted(MonsterKind.values().toList(), { it.rarityWeight }, kotlin.random.Random.Default)
+        val k = pickWeighted(com.example.waterpipe.ui.art.legacyRewardPool, { it.rarityWeight }, kotlin.random.Random.Default)
         form = k
         val next = _forms.value + k.name
         _forms.value = next
@@ -109,6 +111,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val next = _words.value.complete(id)
         _words.value = next
         viewModelScope.launch { store.saveWords(next) }
+    }
+
+    fun completeNumber(n: Int) {
+        val next = _numbers.value.complete(n)
+        _numbers.value = next
+        viewModelScope.launch { store.saveNumbers(next) }
     }
 
     private fun apply(p: Progress) {
@@ -131,12 +139,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun setVoice(on: Boolean) = update { it.copy(voice = on) }
     fun markTutorialSeen() = update { it.copy(seenTutorial = true) }
     fun clearProgress() {
+        com.example.waterpipe.data.RailStore(getApplication(), MonsterKind.entries.map { it.name }.toSet()).clear()
+        com.example.waterpipe.data.BattleStore(getApplication(), MonsterKind.entries.map { it.name }.toSet()).clearAll()
         update { it.clearProgress() }
         updateTracing { it.clearProgress() }
         _words.value = _words.value.clearProgress()
+        _numbers.value = com.example.waterpipe.domain.tracing.NumberProgress()
         _forms.value = emptySet(); form = null; round = null
         viewModelScope.launch { store.saveForms(emptySet()) }
         viewModelScope.launch { store.saveWords(_words.value) }
+        viewModelScope.launch { store.saveNumbers(_numbers.value) }
     }
 
     private fun updateTracing(change: (TracingProgress) -> TracingProgress) {

@@ -15,6 +15,8 @@ import com.example.waterpipe.domain.tracing.TracingProgress
 import com.example.waterpipe.domain.tracing.WordProgress
 import com.example.waterpipe.domain.tracing.wordProgressFromRaw
 import com.example.waterpipe.domain.tracing.tracingProgressFromRaw
+import com.example.waterpipe.domain.tracing.NumberProgress
+import com.example.waterpipe.domain.tracing.numberProgressFromRaw
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -37,6 +39,7 @@ class SettingsStore(context: Context) {
         val traceSeenTutorial = booleanPreferencesKey("letter_seen_tutorial")
         val traceDifficulty = intPreferencesKey("letter_difficulty")
         val wordCompleted = stringSetPreferencesKey("word_completed")
+        val numberCompleted = stringSetPreferencesKey("number_completed")
         val formsUnlocked = stringSetPreferencesKey("forms_unlocked")
     }
 
@@ -51,6 +54,14 @@ class SettingsStore(context: Context) {
     val words: Flow<WordProgress> = store.data
         .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
         .map { p -> wordProgressFromRaw(p[Keys.wordCompleted]) }
+
+    val numbers: Flow<NumberProgress> = store.data
+        .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
+        .map { p -> numberProgressFromRaw(p[Keys.numberCompleted]) }
+
+    suspend fun saveNumbers(p: NumberProgress) {
+        store.edit { it[Keys.numberCompleted] = p.completed.map(Int::toString).toSet() }
+    }
 
     val forms: Flow<Set<String>> = store.data
         .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }

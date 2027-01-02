@@ -8,21 +8,26 @@ class RailRoundTest {
     private val monsters = listOf("Main", "Tidal", "Crystal")
 
     @Test fun journeyVisitsEachNumberExactlyOnceAndStops() {
-        var round = RailRound.create(monsters, Random(42))
-        val visited = mutableListOf<Int>()
-        while (!round.finished) {
-            assertTrue(round.valid(monsters.toSet()))
-            visited.add(requireNotNull(round.number))
-            round = round.advance()
+        for (range in listOf(1..10, 11..20)) {
+            var round = RailRound.create(monsters, range, Random(42))
+            val visited = mutableListOf<Int>()
+            while (!round.finished) {
+                assertTrue(round.valid(monsters.toSet()))
+                visited.add(requireNotNull(round.number))
+                val next = round.advance(monsters, Random(round.index))
+                assertNotEquals(round.track, next.track)
+                assertNotEquals(round.monster, next.monster)
+                round = next
+            }
+            assertEquals(range.toList(), visited)
+            assertEquals(10, visited.size)
+            assertEquals(round, round.advance(monsters))
         }
-        assertEquals((1..20).toSet(), visited.toSet())
-        assertEquals(20, visited.size)
-        assertEquals(round, round.advance())
     }
 
     @Test fun roundsSelectValidAndVariedScenesTracksAndMonsters() {
         val random = Random(17)
-        val rounds = (1..200).map { RailRound.create(monsters, random) }
+        val rounds = (1..200).map { RailRound.create(monsters, random = random) }
         assertEquals((0 until RailRound.SCENES).toSet(), rounds.map { it.scene }.toSet())
         assertEquals((0 until RailRound.TRACKS).toSet(), rounds.map { it.track }.toSet())
         assertEquals(monsters.toSet(), rounds.map { it.monster }.toSet())
@@ -30,7 +35,7 @@ class RailRoundTest {
     }
 
     @Test fun invalidCheckpointsAreRejected() {
-        val round = RailRound.create(monsters, Random(4))
+        val round = RailRound.create(monsters, random = Random(4))
         assertFalse(round.copy(numbers = List(20) { 1 }).valid(monsters.toSet()))
         assertFalse(round.copy(index = 21).valid(monsters.toSet()))
         assertFalse(round.copy(scene = 6).valid(monsters.toSet()))

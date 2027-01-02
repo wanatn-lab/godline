@@ -7,16 +7,22 @@ data class RailRound(
     val numbers: List<Int>, val index: Int, val scene: Int, val track: Int, val monster: String,
     val stroke: Int = 0, val progress: Float = 0f, val elapsedSeconds: Float = 0f, val caught: Boolean = false,
 ) {
-    val finished: Boolean get() = index == Numbers.COUNT
+    val finished: Boolean get() = index == numbers.size
     val number: Int? get() = numbers.getOrNull(index)
 
-    fun advance(): RailRound = if (finished) this else copy(
-        index = index + 1, stroke = 0, progress = 0f, elapsedSeconds = 0f, caught = false,
-    )
+    fun advance(monsters: List<String>, random: Random = Random.Default): RailRound {
+        if (finished) return this
+        require(monsters.isNotEmpty())
+        val nextTrack = (0 until TRACKS).filter { it != track }.random(random)
+        val nextMonster = monsters.filter { it != monster }.ifEmpty { monsters }.random(random)
+        return copy(index = index + 1, scene = random.nextInt(SCENES), track = nextTrack, monster = nextMonster,
+            stroke = 0, progress = 0f, elapsedSeconds = 0f, caught = false)
+    }
 
     fun valid(monsters: Set<String>): Boolean =
-        numbers.size == Numbers.COUNT && numbers.toSet() == (1..Numbers.COUNT).toSet() &&
-            index in 0..Numbers.COUNT && scene in 0 until SCENES && track in 0 until TRACKS &&
+        (numbers.size == 10 && (numbers.toSet() == (1..10).toSet() || numbers.toSet() == (11..20).toSet()) ||
+            numbers.size == Numbers.COUNT && numbers.toSet() == (1..Numbers.COUNT).toSet()) &&
+            index in 0..numbers.size && scene in 0 until SCENES && track in 0 until TRACKS &&
             monster in monsters && stroke >= 0 && progress.isFinite() && progress >= 0f &&
             elapsedSeconds.isFinite() && elapsedSeconds in 0f..CATCH_SECONDS
 
@@ -24,9 +30,10 @@ data class RailRound(
         const val SCENES = 6
         const val TRACKS = 7
         const val CATCH_SECONDS = 90f
-        fun create(monsters: List<String>, random: Random = Random.Default): RailRound {
+        fun create(monsters: List<String>, range: IntRange = 1..10, random: Random = Random.Default): RailRound {
             require(monsters.isNotEmpty())
-            return RailRound((1..Numbers.COUNT).shuffled(random), 0, random.nextInt(SCENES), random.nextInt(TRACKS), monsters.random(random))
+            require(range == 1..10 || range == 11..20)
+            return RailRound(range.toList(), 0, random.nextInt(SCENES), random.nextInt(TRACKS), monsters.random(random))
         }
     }
 }
